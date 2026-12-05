@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIC_KOR_BRICK — 개인용 레고 시세 및 단종 트래커</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            pure: '#FFFFFF',
+            subtle: '#FAFAFA',
+            hairline: '#EAEAEA',
+            ink: {
+              primary: '#111111',
+              muted: '#666666',
+              faint: '#8E8E8E',
+            },
+            discount: '#1D4ED8',
+            premium: '#B91C1C',
+            targetHit: '#1F5C3F',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-pure text-ink-primary font-sans antialiased selection:bg-ink-primary selection:text-pure">
+
+  <!-- Top Minimal Header -->
+  <header class="sticky top-0 z-30 bg-pure/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-ink-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#FFFFFF" />
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#FFFFFF" />
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#FFFFFF" />
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h1 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-ink-primary truncate">
+            BRIC_KOR_BRICK
+          </h1>
+          <!-- Compact Live Quota Badge -->
+          <button
+            id="header-quota-badge"
+            type="button"
+            title="API 쿼터 및 시뮬레이터 열기"
+            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-subtle hover:bg-hairline/40 border border-hairline text-[11px] font-semibold text-ink-primary tabular-nums transition cursor-pointer whitespace-nowrap"
+          >
+            <span id="header-quota-dot" class="w-1.5 h-1.5 rounded-full bg-ink-primary inline-block"></span>
+            <span id="header-quota-text">오늘 API 0 / 500건</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Primary Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="open-settings-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-primary transition cursor-pointer"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>연동 · 쿼터 · 백업</span>
+        </button>
+
+        <button
+          id="open-add-set-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold transition cursor-pointer"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>세트 추가</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Responsive 2-Column Layout (Left ~64% Personal Tracker / Right ~36% Live Blog Feed) -->
+  <main class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-[16fr_9fr] gap-8 items-start">
+
+      <!-- LEFT COLUMN (~64%): Personal LEGO Price Tracker (Local-Only Storage) -->
+      <section aria-label="개인 레고 시세 트래커" class="space-y-6 min-w-0">
+
+        <!-- Compact 4-Card KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button id="kpi-total-btn" type="button" class="text-left p-4 rounded-xl bg-pure border border-hairline hover:border-[#CCCCCC] transition flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-ink-primary/15">
+            <span class="text-[11px] font-medium text-ink-muted">총 추적 세트</span>
+            <div class="mt-2.5 flex items-baseline justify-between gap-2">
+              <span id="kpi-total" class="text-2xl font-bold text-ink-primary tabular-nums">0</span>
+              <span class="text-[10px] font-medium text-ink-faint">전체</span>
+            </div>
+          </button>
+
+          <button id="kpi-bookmark-btn" type="button" class="text-left p-4 rounded-xl bg-pure border border-hairline hover:border-[#CCCCCC] transition flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-ink-primary/15">
+            <span class="text-[11px] font-medium text-ink-muted">관심 세트</span>
+            <div class="mt-2.5 flex items-baseline justify-between gap-2">
+              <span id="kpi-bookmark" class="text-2xl font-bold text-ink-primary tabular-nums">0</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-subtle text-ink-muted border border-hairline">필터</span>
+            </div>
+          </button>
+
+          <button id="kpi-target-btn" type="button" class="text-left p-4 rounded-xl bg-pure border border-hairline hover:border-[#CCCCCC] transition flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-ink-primary/15">
+            <span class="text-[11px] font-medium text-ink-muted">목표가 도달</span>
+            <div class="mt-2.5 flex items-baseline justify-between gap-2">
+              <span id="kpi-target" class="text-2xl font-bold text-targetHit tabular-nums">0</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]">필터</span>
+            </div>
+          </button>
+
+          <div class="p-4 rounded-xl bg-pure border border-hairline flex flex-col justify-between">
+            <span class="text-[11px] font-medium text-ink-muted">평균 정가 대비 등락률</span>
+            <div class="mt-2.5 flex items-baseline justify-between gap-2">
+              <span id="kpi-avg-rate" class="text-2xl font-bold text-ink-primary tabular-nums">0.0%</span>
+              <span class="text-[10px] font-medium text-ink-faint">보유 기준</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search, Status Filter Pills & Sort Bar -->
+        <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="세트 번호, 제품명, 시리즈 검색 (예: 10316, 리븐델, Icons)"
+                class="w-full h-10 bg-pure text-ink-primary placeholder-ink-faint text-xs sm:text-sm rounded-lg pl-10 pr-4 border border-hairline focus:border-ink-primary focus:outline-none transition"
+              />
+            </div>
+
+            <select id="sort-select" aria-label="정렬 기준" class="sm:w-36 h-10 bg-pure text-ink-primary text-xs font-semibold rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none cursor-pointer">
+              <option value="discount">할인율순</option>
+              <option value="retiring">단종 임박순</option>
+              <option value="priceAsc">최저가순</option>
+              <option value="recent">최근 기록순</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div id="filter-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              <button data-filter="all" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-ink-primary text-pure cursor-pointer">전체</button>
+              <button data-filter="active" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer">판매중</button>
+              <button data-filter="retiring" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer">단종 임박</button>
+              <button data-filter="retired" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer">단종됨</button>
+              <button data-filter="bookmarked" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer">관심</button>
+              <button data-filter="target" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer">목표가 도달</button>
+            </div>
+
+            <span id="visible-count" class="text-[11px] text-ink-muted tabular-nums">0개 표시</span>
+          </div>
+        </div>
+
+        <!-- LEGO Set Cards Grid -->
+        <div id="set-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Empty State -->
+        <div id="set-grid-empty" class="hidden p-12 rounded-xl bg-subtle border border-hairline text-center">
+          <p class="text-sm font-semibold text-ink-primary">조건에 맞는 레고 세트가 없습니다.</p>
+          <p class="text-xs text-ink-muted mt-1">검색어나 상태 필터를 초기화해 보세요.</p>
+          <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-ink-primary text-pure text-xs font-semibold hover:bg-black/85 transition cursor-pointer">
+            필터 초기화
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (~36%): Independent Live Naver Blog EOL Feed Panel (Volatile RAM Only) -->
+      <aside id="blog-panel-aside" aria-label="네이버 블로그 단종 소식" class="min-w-0 lg:sticky lg:top-20 rounded-2xl bg-subtle/70 border border-hairline p-5 space-y-4">
+        <!-- Header & Strict Compliance Caption -->
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-ink-primary tracking-tight">네이버 블로그 단종 소식</h2>
+            <p class="mt-1 text-[11px] text-ink-muted leading-snug">
+              NAVER 블로그 검색 실시간 연동 · 브라우저 메모리 전용 (미저장)
+            </p>
+          </div>
+          <!-- Cooldown-Protected Refresh Button -->
+          <button
+            id="blog-refresh-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg bg-pure hover:bg-subtle disabled:opacity-55 disabled:cursor-not-allowed border border-hairline text-[11px] font-semibold text-ink-primary transition shrink-0 cursor-pointer tabular-nums"
+          >
+            <svg id="blog-refresh-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span id="blog-refresh-label">새로고침</span>
+          </button>
+        </div>
+
+        <!-- Quota Guard Bar -->
+        <div class="p-3 rounded-xl bg-pure border border-hairline space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="quota-summary-text" class="text-[11px] font-semibold text-ink-primary tabular-nums">
+              오늘 호출: 0 / 500건 (무료 한도 25,000건의 0.00%)
+            </span>
+          </div>
+          <!-- Ultra-thin Monochrome Progress Bar -->
+          <div class="w-full h-1 rounded-full bg-hairline overflow-hidden">
+            <div id="quota-progress-bar" class="h-full bg-ink-primary transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+            <span id="blog-mode-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline">
+              데모 모드 · 미연동
+            </span>
+            <span id="blog-cache-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF] tabular-nums">
+              메모리 재사용 · 0건 소모
+            </span>
+          </div>
+        </div>
+
+        <!-- Keyword Filter Chips -->
+        <div id="blog-keyword-chips" class="flex items-center gap-1.5 flex-wrap">
+          <button data-query="레고 단종" type="button" class="blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ink-primary text-pure transition cursor-pointer">레고 단종</button>
+          <button data-query="레고 EOL" type="button" class="blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-pure text-ink-muted border border-hairline hover:text-ink-primary transition cursor-pointer">레고 EOL</button>
+          <button data-query="레고 단종 예정" type="button" class="blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-pure text-ink-muted border border-hairline hover:text-ink-primary transition cursor-pointer">레고 단종 예정</button>
+          <button data-query="레고 할인" type="button" class="blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-pure text-ink-muted border border-hairline hover:text-ink-primary transition cursor-pointer">레고 할인</button>
+        </div>
+
+        <!-- Manual Custom Search Form (Submits ONLY on Enter or Click) -->
+        <form id="blog-search-form" class="flex gap-2">
+          <div class="relative flex-1">
+            <svg class="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="blog-search-input"
+              type="text"
+              placeholder="직접 검색 후 Enter (예: 레고 10316 단종)"
+              class="w-full h-9 bg-pure text-ink-primary placeholder-ink-faint text-xs rounded-lg pl-8 pr-3 border border-hairline focus:border-ink-primary focus:outline-none transition"
+            />
+          </div>
+          <button type="submit" class="px-3 h-9 rounded-lg bg-pure hover:bg-hairline/40 border border-hairline text-xs font-semibold text-ink-primary whitespace-nowrap transition cursor-pointer">
+            조회
+          </button>
+        </form>
+
+        <!-- Live Query Status Line -->
+        <div class="flex items-center justify-between text-[11px] text-ink-muted border-t border-hairline pt-3">
+          <span id="blog-live-status" class="truncate">조회 대기 중</span>
+          <span id="blog-result-count" class="tabular-nums shrink-0 font-medium"></span>
+        </div>
+
+        <!-- Live Blog Results Container (Volatile RAM Render Only) -->
+        <div id="blog-panel-body" class="space-y-3 max-h-[650px] overflow-y-auto pr-0.5"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Minimal Compliance Footer -->
+  <footer class="w-full border-t border-hairline mt-10">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-ink-muted">
+      <span class="font-semibold text-ink-primary">BRIC_KOR_BRICK</span>
+      <span>개인용 비상업 트래커 · 네이버 쇼핑 자동 크롤링 미사용 · 네이버 블로그 검색 결과 미저장 · API 쿼터 보호 내장</span>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/30 backdrop-blur-[1px]">
+    <div class="bg-pure rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto border border-hairline shadow-2xl p-5 sm:p-7">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span id="detail-id" class="text-xs font-bold text-ink-primary tabular-nums">10316</span>
+            <span class="text-xs text-ink-faint">/</span>
+            <span id="detail-theme" class="text-xs font-medium text-ink-muted">Icons</span>
+            <span id="detail-status-badge" class="ml-1 text-[11px] font-semibold px-2 py-0.5 rounded-md">단종 임박</span>
+            <span id="detail-target-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]">목표가 도달</span>
+          </div>
+          <h3 id="detail-name" class="mt-2 text-lg sm:text-xl font-bold text-ink-primary tracking-tight">반지의 제왕: 리븐델</h3>
+          <p id="detail-eol" class="mt-1 text-xs text-ink-muted tabular-nums">단종 예정: 2026-12</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="detail-bookmark-btn" type="button" aria-label="관심 세트 토글" class="w-8 h-8 rounded-lg bg-pure hover:bg-subtle border border-hairline flex items-center justify-center transition cursor-pointer"></button>
+          <button id="close-detail-modal" type="button" aria-label="닫기" class="w-8 h-8 rounded-lg bg-pure hover:bg-subtle border border-hairline flex items-center justify-center text-ink-muted hover:text-ink-primary transition cursor-pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Price Metrics Row -->
+      <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-subtle border border-hairline">
+        <div>
+          <span class="text-[11px] text-ink-muted block">최근 기록 최저가</span>
+          <span id="detail-current-price" class="mt-1 text-base font-bold text-ink-primary tabular-nums block">0원</span>
+        </div>
+        <div>
+          <span class="text-[11px] text-ink-muted block">공식 출시가</span>
+          <span id="detail-retail-price" class="mt-1 text-sm font-semibold text-ink-muted tabular-nums block">0원</span>
+        </div>
+        <div>
+          <span class="text-[11px] text-ink-muted block">정가 대비</span>
+          <span id="detail-rate" class="mt-1 text-sm font-bold tabular-nums block">0.0%</span>
+        </div>
+        <div>
+          <span class="text-[11px] text-ink-muted block">설정 목표가</span>
+          <span id="detail-target-display" class="mt-1 text-sm font-semibold text-ink-primary tabular-nums block">미설정</span>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Price Trend Chart -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <h4 class="text-xs font-bold text-ink-primary">6개월 개인 시세 기록 추이</h4>
+          <div class="flex items-center gap-3 text-[11px] text-ink-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-0.5 bg-ink-primary inline-block"></span>기록 최저가
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 border-t border-dashed border-ink-faint inline-block"></span>공식 출시가
+            </span>
+            <span id="chart-target-legend" class="hidden inline-flex items-center gap-1.5">
+              <span class="w-3 border-t border-dashed border-targetHit inline-block"></span>목표가
+            </span>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-subtle border border-hairline">
+          <div class="flex items-center justify-between gap-2 text-xs min-h-[20px] mb-2">
+            <span id="chart-tooltip-date" class="text-ink-muted font-medium tabular-nums truncate">포인트를 선택하거나 마우스를 올리세요</span>
+            <span id="chart-tooltip-price" class="text-ink-primary font-bold tabular-nums shrink-0"></span>
+          </div>
+          <div id="detail-chart-wrap" class="w-full h-44"></div>
+        </div>
+      </div>
+
+      <!-- On-Demand Set Blog Lookup Action -->
+      <div class="mt-4">
+        <button
+          id="detail-ondemand-blog-btn"
+          type="button"
+          class="w-full h-10 px-4 rounded-xl bg-pure hover:bg-subtle border border-ink-primary/25 hover:border-ink-primary text-xs font-semibold text-ink-primary flex items-center justify-between gap-2 transition cursor-pointer"
+        >
+          <span class="inline-flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span id="detail-ondemand-blog-label">이 세트 단종 블로그 조회 (1건 소모)</span>
+          </span>
+          <span id="detail-ondemand-cache-hint" class="text-[10px] font-medium text-ink-muted tabular-nums">우측 패널에 실시간 표시</span>
+        </button>
+      </div>
+
+      <!-- Quick Forms: New Price Record & Target Price -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <form id="detail-log-form" class="sm:col-span-7 p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+          <label for="detail-log-price" class="block text-xs font-bold text-ink-primary">오늘 최저가 기록</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="detail-log-price" type="number" min="1000" step="100" required placeholder="최저가(원)" class="w-full h-9 bg-pure text-ink-primary text-xs rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+            <input id="detail-log-memo" type="text" maxlength="30" placeholder="판매처 / 메모 (선택)" class="w-full h-9 bg-pure text-ink-primary text-xs rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full h-9 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold transition cursor-pointer">
+            오늘 가격 기록 저장
+          </button>
+        </form>
+
+        <form id="detail-target-form" class="sm:col-span-5 p-4 rounded-xl bg-subtle border border-hairline flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between">
+            <label for="detail-target-input" class="text-xs font-bold text-ink-primary">목표가 설정</label>
+            <button id="detail-clear-target-btn" type="button" class="text-[11px] text-ink-muted hover:text-ink-primary cursor-pointer">해제</button>
+          </div>
+          <input id="detail-target-input" type="number" min="1000" step="100" placeholder="목표가(원)" class="w-full h-9 bg-pure text-ink-primary text-xs rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          <button type="submit" class="w-full h-9 rounded-lg bg-pure hover:bg-hairline/40 border border-hairline text-ink-primary text-xs font-semibold transition cursor-pointer">
+            목표가 저장
+          </button>
+        </form>
+      </div>
+
+      <!-- Direct External Reference Links -->
+      <div class="mt-4">
+        <h4 class="text-xs font-bold text-ink-primary mb-2">외부 시세 및 단종 정보 바로가기</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <a id="link-naver-shop" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold transition">
+            <span>네이버 쇼핑</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a id="link-naver-blog" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-pure hover:bg-subtle border border-hairline text-ink-primary text-xs font-semibold transition">
+            <span>네이버 블로그</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a id="link-bricklink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-pure hover:bg-subtle border border-hairline text-ink-primary text-xs font-semibold transition">
+            <span>BrickLink</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a id="link-brickset" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-pure hover:bg-subtle border border-hairline text-ink-primary text-xs font-semibold transition">
+            <span>Brickset</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Price History Table with Individual Entry Delete -->
+      <div class="mt-5">
+        <h4 class="text-xs font-bold text-ink-primary mb-2">가격 기록 내역</h4>
+        <div class="rounded-xl border border-hairline overflow-hidden">
+          <div class="max-h-44 overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-subtle border-b border-hairline text-[11px] text-ink-muted">
+                <tr>
+                  <th class="py-2 px-3 font-semibold">날짜</th>
+                  <th class="py-2 px-3 font-semibold">판매처 / 메모</th>
+                  <th class="py-2 px-3 font-semibold text-right">최저가</th>
+                  <th class="py-2 px-3 font-semibold text-right">정가 대비</th>
+                  <th class="py-2 px-2 w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="detail-history-tbody" class="divide-y divide-hairline bg-pure text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer: Edit & Inline Delete Confirmation -->
+      <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+        <button id="detail-edit-btn" type="button" class="px-3.5 py-2 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-primary transition cursor-pointer">
+          세트 정보 수정
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="detail-delete-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold text-premium hover:bg-red-50/70 transition cursor-pointer">
+            세트 삭제
+          </button>
+          <div id="detail-delete-confirm" class="hidden items-center gap-2">
+            <span class="text-xs text-ink-muted">정말 삭제할까요?</span>
+            <button id="detail-confirm-delete-btn" type="button" class="px-3 py-1.5 rounded-lg bg-premium text-pure text-xs font-semibold hover:opacity-90 cursor-pointer">삭제</button>
+            <button id="detail-cancel-delete-btn" type="button" class="px-3 py-1.5 rounded-lg bg-subtle border border-hairline text-ink-muted text-xs font-semibold cursor-pointer">취소</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT SET MODAL -->
+  <div id="set-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/30 backdrop-blur-[1px]">
+    <div class="bg-pure rounded-2xl w-full max-w-md max-h-[92vh] overflow-y-auto border border-hairline shadow-2xl p-6">
+      <div class="flex items-center justify-between">
+        <h3 id="set-form-title" class="text-base font-bold text-ink-primary">새 레고 세트 추가</h3>
+        <button id="close-set-form-modal" type="button" aria-label="닫기" class="w-8 h-8 rounded-lg bg-pure hover:bg-subtle border border-hairline flex items-center justify-center text-ink-muted cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="set-form" class="mt-4 space-y-3.5">
+        <input type="hidden" id="sf-mode" value="add" />
+        <input type="hidden" id="sf-original-id" value="" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="sf-id" class="block text-xs font-semibold text-ink-muted mb-1">세트 번호 *</label>
+            <input id="sf-id" type="text" required placeholder="예: 10333" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          </div>
+          <div>
+            <label for="sf-theme" class="block text-xs font-semibold text-ink-muted mb-1">시리즈 *</label>
+            <input id="sf-theme" type="text" required placeholder="예: Icons" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="sf-name" class="block text-xs font-semibold text-ink-muted mb-1">제품명 *</label>
+          <input id="sf-name" type="text" required placeholder="예: 반지의 제왕: 바랏두르" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="sf-retail" class="block text-xs font-semibold text-ink-muted mb-1">공식 출시가 (원) *</label>
+            <input id="sf-retail" type="number" min="1000" step="100" required placeholder="599900" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          </div>
+          <div id="sf-current-wrap">
+            <label for="sf-current" class="block text-xs font-semibold text-ink-muted mb-1">초기 최저가 (원) *</label>
+            <input id="sf-current" type="number" min="1000" step="100" required placeholder="529000" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="sf-target" class="block text-xs font-semibold text-ink-muted mb-1">목표가 (선택)</label>
+            <input id="sf-target" type="number" min="1000" step="100" placeholder="미설정" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          </div>
+          <div>
+            <label for="sf-status" class="block text-xs font-semibold text-ink-muted mb-1">상태</label>
+            <select id="sf-status" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-xs font-semibold rounded-lg px-2.5 border border-hairline focus:border-ink-primary focus:outline-none">
+              <option value="active">판매중</option>
+              <option value="retiring">단종 임박</option>
+              <option value="retired">단종됨</option>
+            </select>
+          </div>
+          <div>
+            <label for="sf-eol" class="block text-xs font-semibold text-ink-muted mb-1">단종 예정일</label>
+            <input id="sf-eol" type="text" placeholder="2026-12" class="w-full h-9 bg-subtle focus:bg-pure text-ink-primary text-sm rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums" />
+          </div>
+        </div>
+
+        <p id="sf-error" class="hidden text-xs font-medium text-premium"></p>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancel-set-form-btn" type="button" class="px-4 py-2 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-muted cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold cursor-pointer">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTEGRATION, QUOTA PROTECTION & BACKUP MODAL ("연동 · 쿼터 · 백업") -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/30 backdrop-blur-[1px]">
+    <div class="bg-pure rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto border border-hairline shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-ink-primary">연동 · 쿼터 · 백업</h3>
+          <p class="text-[11px] text-ink-muted mt-0.5">GAS 실시간 프록시 보안 설정, API 호출량 시뮬레이션 및 로컬 백업</p>
+        </div>
+        <button id="close-settings-modal" type="button" aria-label="닫기" class="w-8 h-8 rounded-lg bg-pure hover:bg-subtle border border-hairline flex items-center justify-center text-ink-muted cursor-pointer shrink-0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 3-Tab Switcher -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-subtle border border-hairline">
+        <button id="tab-gas-btn" type="button" class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold bg-pure text-ink-primary shadow-sm border border-hairline/70 transition cursor-pointer">
+          GAS 실시간 연동
+        </button>
+        <button id="tab-sim-btn" type="button" class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold text-ink-muted hover:text-ink-primary transition cursor-pointer">
+          월간 호출 시뮬레이터
+        </button>
+        <button id="tab-backup-btn" type="button" class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold text-ink-muted hover:text-ink-primary transition cursor-pointer">
+          로컬 데이터 백업
+        </button>
+      </div>
+
+      <!-- TAB 1: GAS Real-time Integration & Security -->
+      <div id="pane-gas" class="space-y-4">
+        <form id="gas-config-form" class="space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="gas-url-input" class="text-xs font-bold text-ink-primary">Google Apps Script 웹 앱 URL</label>
+              <span id="gas-test-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline">데모 모드</span>
+            </div>
+            <input
+              id="gas-url-input"
+              type="url"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full h-10 bg-subtle focus:bg-pure text-ink-primary text-xs rounded-lg px-3 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums"
+            />
+          </div>
+
+          <div>
+            <label for="gas-token-input" class="block text-xs font-bold text-ink-primary mb-1">개인 액세스 토큰 (ACCESS_TOKEN)</label>
+            <div class="relative">
+              <input
+                id="gas-token-input"
+                type="password"
+                autocomplete="off"
+                placeholder="GAS 스크립트 속성에 설정한 개인 토큰 (선택)"
+                class="w-full h-10 bg-subtle focus:bg-pure text-ink-primary text-xs rounded-lg pl-3 pr-10 border border-hairline focus:border-ink-primary focus:outline-none"
+              />
+              <button id="toggle-token-vis-btn" type="button" aria-label="토큰 표시 전환" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md hover:bg-hairline/50 flex items-center justify-center text-ink-muted cursor-pointer">
+                <svg id="token-eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <p class="mt-1 text-[11px] text-ink-faint">요청 시 ?token=... 파라미터로 전달되어 타인의 무단 프록시 호출을 차단합니다.</p>
+          </div>
+
+          <!-- Auto Fetch Toggle Switch -->
+          <div class="p-3.5 rounded-xl bg-subtle border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-xs font-bold text-ink-primary">앱 시작 시 기본 피드 1회 자동 조회</span>
+              <span class="block text-[11px] text-ink-muted mt-0.5">끄면 앱을 열 때 0건 소모되며 수동 조회 시에만 호출됩니다.</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="gas-autofetch-toggle" type="checkbox" class="sr-only peer" />
+              <div class="w-10 h-5.5 h-[22px] bg-[#D4D4D4] peer-checked:bg-ink-primary rounded-full transition after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-pure after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-[18px]"></div>
+            </label>
+          </div>
+
+          <!-- Test Status Box -->
+          <div id="gas-test-result" class="hidden p-3 rounded-xl border text-xs leading-relaxed tabular-nums"></div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="gas-test-btn" type="submit" class="flex-1 h-9 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold transition cursor-pointer">
+              연결 및 쿼터 테스트
+            </button>
+            <button id="gas-clear-btn" type="button" class="px-3.5 h-9 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-muted hover:text-ink-primary transition cursor-pointer">
+              데모 모드로 전환
+            </button>
+          </div>
+        </form>
+
+        <!-- Built-in Quota & Security Safeguards Explanation -->
+        <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2 text-[11px] text-ink-muted leading-relaxed">
+          <p class="font-bold text-ink-primary">내장 API 쿼터 보호 및 약관 준수 장치</p>
+          <ul class="space-y-1 list-disc pl-4">
+            <li><strong class="text-ink-primary">세트 수 독립 온디맨드 구조:</strong> 추적 세트가 500개여도 공통 피드 1회만 호출하며, 개별 세트는 사용자가 원할 때만 수동 조회합니다.</li>
+            <li><strong class="text-ink-primary">5분 휘발성 RAM 중복 차단:</strong> 동일 세션 내 5분 안에 재조회한 키워드는 브라우저 메모리에서 즉시 반환해 API를 0건 소모합니다.</li>
+            <li><strong class="text-ink-primary">10초 새로고침 쿨다운:</strong> 연타로 인한 불필요한 호출을 막기 위해 강제 갱신 후 10초간 버튼이 잠깁니다.</li>
+            <li><strong class="text-ink-primary">일일 안전 상한(500건) + 토큰 보안:</strong> 무료 한도(25,000건/일)의 2% 수준인 500건/일 상한과 개인 토큰 인증을 지원합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 2: Monthly API Call Simulator -->
+      <div id="pane-sim" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-4">
+          <!-- Slider 1: Tracked Sets -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="sim-sets-range" class="font-semibold text-ink-primary">추적 세트 수</label>
+              <div class="flex items-center gap-1">
+                <input id="sim-sets-num" type="number" min="10" max="500" value="30" class="w-16 h-7 bg-pure border border-hairline rounded-md px-2 text-right text-xs font-bold text-ink-primary tabular-nums focus:outline-none focus:border-ink-primary" />
+                <span class="text-ink-muted text-[11px]">개</span>
+              </div>
+            </div>
+            <input id="sim-sets-range" type="range" min="10" max="500" step="5" value="30" class="w-full accent-[#111111] cursor-pointer" />
+          </div>
+
+          <!-- Slider 2: Daily App Visits -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="sim-visits-range" class="font-semibold text-ink-primary">하루 앱 접속 횟수</label>
+              <div class="flex items-center gap-1">
+                <input id="sim-visits-num" type="number" min="1" max="20" value="3" class="w-16 h-7 bg-pure border border-hairline rounded-md px-2 text-right text-xs font-bold text-ink-primary tabular-nums focus:outline-none focus:border-ink-primary" />
+                <span class="text-ink-muted text-[11px]">회</span>
+              </div>
+            </div>
+            <input id="sim-visits-range" type="range" min="1" max="20" step="1" value="3" class="w-full accent-[#111111] cursor-pointer" />
+          </div>
+
+          <!-- Slider 3: Daily On-Demand Set Lookups -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="sim-extra-range" class="font-semibold text-ink-primary">하루 개별 세트 추가 조회 수</label>
+              <div class="flex items-center gap-1">
+                <input id="sim-extra-num" type="number" min="0" max="30" value="4" class="w-16 h-7 bg-pure border border-hairline rounded-md px-2 text-right text-xs font-bold text-ink-primary tabular-nums focus:outline-none focus:border-ink-primary" />
+                <span class="text-ink-muted text-[11px]">건</span>
+              </div>
+            </div>
+            <input id="sim-extra-range" type="range" min="0" max="30" step="1" value="4" class="w-full accent-[#111111] cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Live Comparison Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Efficient BRIC_KOR_BRICK Architecture -->
+          <div class="p-4 rounded-xl bg-pure border border-ink-primary space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-ink-primary">BRIC_KOR_BRICK 절약 구조</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]">안전</span>
+            </div>
+            <p class="text-[11px] text-ink-muted">공통 피드 1회 + 개별 수동 조회</p>
+            <div class="pt-1 border-t border-hairline space-y-1 tabular-nums">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ink-muted">일 예상 호출</span>
+                <span id="sim-eco-daily" class="font-bold text-ink-primary">7건</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ink-muted">월 예상 호출 (30일)</span>
+                <span id="sim-eco-monthly" class="font-bold text-ink-primary">210건</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-ink-muted">네이버 무료 한도 대비</span>
+                <span id="sim-eco-pct" class="font-bold text-targetHit">0.03%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Naive Per-Set Auto-Polling Comparison -->
+          <div class="p-4 rounded-xl bg-subtle border border-hairline space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-ink-primary">전체 세트 매번 자동 조회 시</span>
+              <span id="sim-naive-badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-pure text-ink-muted border border-hairline">비효율</span>
+            </div>
+            <p class="text-[11px] text-ink-muted">세트 수 x 접속 횟수 자동 반복</p>
+            <div class="pt-1 border-t border-hairline space-y-1 tabular-nums">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ink-muted">일 예상 호출</span>
+                <span id="sim-naive-daily" class="font-bold text-ink-primary">90건</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ink-muted">월 예상 호출 (30일)</span>
+                <span id="sim-naive-monthly" class="font-bold text-ink-primary">2,700건</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-ink-muted">네이버 무료 한도 대비</span>
+                <span id="sim-naive-pct" class="font-bold text-ink-muted">0.35%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Free-Tier Capacity Bars -->
+        <div class="p-4 rounded-xl bg-pure border border-hairline space-y-3 tabular-nums">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink-primary">무료 한도 여유율 (절약 구조 기준)</span>
+            <span id="sim-saving-text" class="text-[11px] font-semibold text-targetHit">호출량 절감</span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-ink-muted">GAS 무료 한도 (일 20,000건)</span>
+              <span id="sim-bar-gas-label" class="font-semibold text-ink-primary">0.04%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+              <div id="sim-bar-gas" class="h-full bg-ink-primary transition-all duration-200" style="width: 1%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-ink-muted">네이버 일일 무료 한도 (일 25,000건)</span>
+              <span id="sim-bar-naver-day-label" class="font-semibold text-ink-primary">0.03%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+              <div id="sim-bar-naver-day" class="h-full bg-ink-primary transition-all duration-200" style="width: 1%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-ink-muted">네이버 월간 무료 한도 (월 775,000건)</span>
+              <span id="sim-bar-naver-month-label" class="font-semibold text-ink-primary">0.03%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+              <div id="sim-bar-naver-month" class="h-full bg-ink-primary transition-all duration-200" style="width: 1%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Personal Price Data Backup (Local Only) -->
+      <div id="pane-backup" class="hidden space-y-4">
+        <div class="p-3.5 rounded-xl bg-subtle border border-hairline text-[11px] text-ink-muted leading-relaxed">
+          JSON 백업에는 <strong class="text-ink-primary">개인 레고 시세 기록(sets) 및 환경 설정(GAS URL, 자동 조회 여부)</strong>만 포함됩니다. 네이버 블로그 검색 결과와 개인 액세스 토큰(ACCESS_TOKEN)은 약관 준수 및 보안을 위해 내보내기 파일에 포함되지 않습니다.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="export-json-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-10 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-primary transition cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            개인 기록 JSON 내보내기
+          </button>
+
+          <button id="import-json-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-10 rounded-lg bg-pure hover:bg-subtle border border-hairline text-xs font-semibold text-ink-primary transition cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            JSON 복원하기
+          </button>
+          <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+        </div>
+
+        <!-- Inline Reset Confirmation -->
+        <div class="pt-3 border-t border-hairline">
+          <button id="reset-sample-btn" type="button" class="w-full h-9 rounded-lg bg-pure hover:bg-red-50/60 border border-hairline text-xs font-semibold text-premium transition cursor-pointer">
+            초기 샘플 6개 세트로 복원
+          </button>
+          <div id="reset-sample-confirm" class="hidden items-center justify-between gap-2 p-3 rounded-lg bg-subtle border border-hairline">
+            <span class="text-xs text-ink-primary font-medium">현재 개인 기록을 초기 샘플 데이터로 덮어쓸까요?</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="confirm-reset-sample-btn" type="button" class="px-3 py-1.5 rounded-md bg-premium text-pure text-xs font-semibold cursor-pointer">복원</button>
+              <button id="cancel-reset-sample-btn" type="button" class="px-3 py-1.5 rounded-md bg-pure border border-hairline text-ink-muted text-xs font-semibold cursor-pointer">취소</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Compliance Line -->
+      <div class="pt-3 border-t border-hairline text-center text-[11px] text-ink-muted">
+        NAVER 블로그 검색 API 약관 준수 · 검색 결과 영구 저장 금지 · 개인 비상업용
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. PERSISTENT LOCAL STORAGE & STRICT VOLATILE RAM SEPARATION
+    //    - localStorage ('bric_kor_brick_personal_v3'): Personal sets & config ONLY
+    //    - Volatile JS RAM (liveBlogItems, sessionRamCache): Naver Blog results ONLY
+    // =========================================================================
+    const STORAGE_KEY = 'bric_kor_brick_personal_v3';
+    const RAM_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes volatile RAM deduplication
+    const REFRESH_COOLDOWN_SEC = 10;
+
+    // Volatile RAM state — NEVER persisted to localStorage, sessionStorage, or JSON export
+    let liveBlogItems = [];
+    const sessionRamCache = new Map();
+    let activeBlogQuery = '레고 단종';
+    let isBlogLoading = false;
+    let blogErrorState = null; // { code, message } | null
+    let lastServedFromCache = false;
+    let lastBlogFetchedTime = null;
+    let hasAttemptedBlogFetch = false;
+
+    // Cooldown timer state
+    let cooldownRemaining = 0;
+    let cooldownTimerId = null;
+
+    // Live Quota Tracking State (updated from GAS response or simulated in Demo Mode)
+    const quotaState = {
+      usedToday: 0,
+      dailySafeLimit: 500,
+      naverFreeDailyLimit: 25000,
+      gasFreeDailyLimit: 20000
+    };
+
+    // Pre-populated 6 realistic Korean LEGO sets with 6-month price history (2026-07 ~ 2026-12)
+    const SAMPLE_SETS = [
+      {
+        id: '10316',
+        name: '반지의 제왕: 리븐델',
+        theme: 'Icons',
+        retailPrice: 649900,
+        currentPrice: 564000,
+        status: 'retiring',
+        eolDate: '2026-12',
+        targetPrice: 570000,
+        bookmarked: true,
+        history: [
+          { date: '2026-07-14', price: 612000, memo: '공식 브랜드스토어' },
+          { date: '2026-08-19', price: 598000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-09-22', price: 584000, memo: '백화점몰 카드할인' },
+          { date: '2026-10-18', price: 575000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-11-11', price: 569000, memo: '11월 기획전 쿠폰' },
+          { date: '2026-12-04', price: 564000, memo: '연말 특가 최저가' }
+        ]
+      },
+      {
+        id: '75192',
+        name: '밀레니엄 팔콘 UCS',
+        theme: 'Star Wars',
+        retailPrice: 1099900,
+        currentPrice: 912000,
+        status: 'active',
+        eolDate: '2027-12',
+        targetPrice: 900000,
+        bookmarked: true,
+        history: [
+          { date: '2026-07-08', price: 985000, memo: '오픈마켓 최저가' },
+          { date: '2026-08-12', price: 968000, memo: '네이버쇼핑 확인' },
+          { date: '2026-09-15', price: 949000, memo: '카드 즉시할인' },
+          { date: '2026-10-20', price: 932000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-11-12', price: 919000, memo: '빅세일 쿠폰가' },
+          { date: '2026-12-03', price: 912000, memo: '네이버쇼핑 최저가' }
+        ]
+      },
+      {
+        id: '42172',
+        name: '맥라렌 P1',
+        theme: 'Technic',
+        retailPrice: 599900,
+        currentPrice: 468000,
+        status: 'active',
+        eolDate: '2027-12',
+        targetPrice: 475000,
+        bookmarked: false,
+        history: [
+          { date: '2026-07-11', price: 549000, memo: '출시 안정화 가격' },
+          { date: '2026-08-16', price: 528000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-09-21', price: 509000, memo: '백화점몰 행사' },
+          { date: '2026-10-25', price: 489000, memo: '카드 청구할인' },
+          { date: '2026-11-18', price: 476000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-12-04', price: 468000, memo: '연말 기획전' }
+        ]
+      },
+      {
+        id: '21335',
+        name: '전동 등대',
+        theme: 'Ideas',
+        retailPrice: 399900,
+        currentPrice: 348000,
+        status: 'retiring',
+        eolDate: '2026-12',
+        targetPrice: 350000,
+        bookmarked: true,
+        history: [
+          { date: '2026-07-10', price: 379000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-08-14', price: 372000, memo: '오픈마켓 쿠폰' },
+          { date: '2026-09-19', price: 365000, memo: '네이버쇼핑 확인' },
+          { date: '2026-10-27', price: 357000, memo: '단종 전 할인' },
+          { date: '2026-11-22', price: 351000, memo: '재고 확인 최저가' },
+          { date: '2026-12-03', price: 348000, memo: '목표가 도달' }
+        ]
+      },
+      {
+        id: '10326',
+        name: '자연사 박물관',
+        theme: 'Icons',
+        retailPrice: 399900,
+        currentPrice: 342000,
+        status: 'active',
+        eolDate: '2027-12',
+        targetPrice: 335000,
+        bookmarked: false,
+        history: [
+          { date: '2026-07-09', price: 378000, memo: '모듈러 정가 대비' },
+          { date: '2026-08-17', price: 369000, memo: '네이버쇼핑 최저가' },
+          { date: '2026-09-24', price: 361000, memo: '카드 즉시할인' },
+          { date: '2026-10-29', price: 354000, memo: '네이버쇼핑 확인' },
+          { date: '2026-11-15', price: 347000, memo: '11월 행사 쿠폰' },
+          { date: '2026-12-02', price: 342000, memo: '네이버쇼핑 최저가' }
+        ]
+      },
+      {
+        id: '76917',
+        name: '2 패스트 2 퓨리어스 닛산 스카이라인 GT-R (R34)',
+        theme: 'Speed Champions',
+        retailPrice: 34900,
+        currentPrice: 44500,
+        status: 'retired',
+        eolDate: '2025-12',
+        targetPrice: null,
+        bookmarked: false,
+        history: [
+          { date: '2026-07-05', price: 36900, memo: '단종 직후 신품가' },
+          { date: '2026-08-11', price: 38200, memo: '네이버쇼핑 최저가' },
+          { date: '2026-09-14', price: 39900, memo: '미개봉 최저가' },
+          { date: '2026-10-18', price: 41500, memo: '네이버쇼핑 확인' },
+          { date: '2026-11-24', price: 43000, memo: '재고 감소 상승' },
+          { date: '2026-12-04', price: 44500, memo: '배송비 제외 최저가' }
+        ]
+      }
+    ];
+
+    // Demo Mode Realistic Naver Blog Sample Feed (volatile simulation when GAS is not configured)
+    const DEMO_BLOG_POOL = [
+      {
+        title: '2026년 12월 레고 단종 임박 리스트 총정리 (10316 리븐델, 21335 전동 등대)',
+        description: '연말 공식 스토어 재고 소진이 빨라지고 있는 주요 Icons 및 Ideas 단종 예정 세트를 정리했습니다. 10316과 21335는 할인가 확인이 필요합니다.',
+        bloggername: '브릭아카이브 KR',
+        postdate: '20261205',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%20%EB%8B%A8%EC%A2%85'
+      },
+      {
+        title: '레고 EOL 2026 하반기 최종 업데이트 및 모듈러 10326 자연사 박물관 전망',
+        description: '해외 브릭셋과 국내 공식몰 재고 기준으로 2026년 말 은퇴 확정 세트와 2027년으로 연장된 모듈러 라인업 10326 일정을 비교했습니다.',
+        bloggername: '모듈러수집노트',
+        postdate: '20261204',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%20EOL'
+      },
+      {
+        title: '스피드 챔피언 단종 후 시세 변화 기록 — 76917 닛산 스카이라인 GT-R',
+        description: '지난해 말 단종된 76917 스카이라인 GT-R 신품 미개봉 시세 흐름과 최근 거래 가격대를 개인 기록 중심으로 살펴봤습니다.',
+        bloggername: '스피드브릭 로그',
+        postdate: '20261203',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%2076917%20%EB%8B%A8%EC%A2%85'
+      },
+      {
+        title: '12월 레고 할인 및 연말 카드 청구할인 체크 — 42172 맥라렌 P1, 75192 밀레니엄 팔콘',
+        description: '테크닉 대형 42172 맥라렌 P1과 스타워즈 UCS 75192의 연말 오픈마켓 할인율과 정가 대비 적정 매수 구간을 정리했습니다.',
+        bloggername: '성인레고 시세메모',
+        postdate: '20261202',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%20%ED%95%A0%EC%9D%B8'
+      },
+      {
+        title: '레고 21335 전동 등대 단종 예정 전 실물 조립 후기 및 구매 팁',
+        description: '파워업 모터가 포함된 21335 전동 등대가 단종 임박 목록에 올라 재고 소진 전 구매 시 확인해야 할 구성품을 정리했습니다.',
+        bloggername: '아이디어스 콜렉터',
+        postdate: '20261201',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%2021335%20%EB%8B%A8%EC%A2%85'
+      },
+      {
+        title: '레고 10316 반지의 제왕 리븐델 단종 일정 체크 및 전시 공간 정리',
+        description: '대형 판타지 디오라마 10316 리븐델의 국내 최저가 추이와 단종 예정 시기 전 구매 타이밍에 대한 개인적인 기록입니다.',
+        bloggername: '미들어스 브릭',
+        postdate: '20261130',
+        link: 'https://search.naver.com/search.naver?where=blog&query=%EB%A0%88%EA%B3%A0%2010316%20%EB%8B%A8%EC%A2%85'
+      }
+    ];
+
+    // Persistent Local Store (sets & config ONLY)
+    let personalStore = loadPersonalStore();
+
+    // UI Filter & Modal State
+    let uiState = {
+      search: '',
+      filter: 'all', // all | active | retiring | retired | bookmarked | target
+      sort: 'discount', // discount | retiring | priceAsc | recent
+      activeDetailId: null,
+      quickLogSetId: null
+    };
+
+    // =========================================================================
+    // 2. LOCAL STORAGE HELPERS (Personal Sets & Config Only)
+    // =========================================================================
+    function loadPersonalStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.sets)) {
+            return {
+              config: {
+                gasProxyUrl: typeof parsed.config?.gasProxyUrl === 'string' ? parsed.config.gasProxyUrl.trim() : '',
+                accessToken: typeof parsed.config?.accessToken === 'string' ? parsed.config.accessToken : '',
+                autoFetchOnLoad: typeof parsed.config?.autoFetchOnLoad === 'boolean' ? parsed.config.autoFetchOnLoad : true
+              },
+              sets: parsed.sets
+            };
+          }
+        }
+      } catch (err) {
+        console.warn('localStorage load fallback:', err);
+      }
+      return {
+        config: {
+          gasProxyUrl: '',
+          accessToken: '',
+          autoFetchOnLoad: true
+        },
+        sets: structuredClone(SAMPLE_SETS)
+      };
+    }
+
+    function savePersonalStore() {
+      try {
+        // Strictly persist ONLY personal sets & config (NEVER blog search items)
+        const payload = {
+          config: {
+            gasProxyUrl: personalStore.config.gasProxyUrl || '',
+            accessToken: personalStore.config.accessToken || '',
+            autoFetchOnLoad: Boolean(personalStore.config.autoFetchOnLoad)
+          },
+          sets: personalStore.sets
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        console.error('localStorage save error:', err);
+        showToast('로컬 저장 공간이 부족합니다.');
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES & SAFE TEXT FORMATTERS
+    // =========================================================================
+    function formatKRW(val) {
+      return Number(val || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getLatestDate(set) {
+      if (!Array.isArray(set.history) || set.history.length === 0) return '-';
+      const sorted = [...set.history].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      return sorted[0].date || '-';
+    }
+
+    function calcRate(retail, current) {
+      if (!retail) return 0;
+      return ((Number(current) - Number(retail)) / Number(retail)) * 100;
+    }
+
+    function isTargetReached(set) {
+      return set.targetPrice !== null && set.targetPrice !== undefined && Number(set.targetPrice) > 0 && Number(set.currentPrice) <= Number(set.targetPrice);
+    }
+
+    function getStatusMeta(status) {
+      if (status === 'retiring') {
+        return { label: '단종 임박', cls: 'bg-[#FBF8F3] text-[#7A5422] border border-[#ECE2D0]' };
+      }
+      if (status === 'retired') {
+        return { label: '단종됨', cls: 'bg-ink-primary text-pure border border-ink-primary' };
+      }
+      return { label: '판매중', cls: 'bg-subtle text-ink-muted border border-hairline' };
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeExternalUrl(url) {
+      if (typeof url !== 'string') return '#';
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+    }
+
+    // Strip Naver API <b> highlight tags & decode HTML entities safely
+    function cleanNaverText(raw) {
+      if (!raw) return '';
+      const stripped = String(raw).replace(/<[^>]*>/g, '');
+      const el = document.createElement('textarea');
+      el.innerHTML = stripped;
+      return el.value;
+    }
+
+    function formatNaverDate(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      if (/^\d{8}$/.test(s)) {
+        return `${s.slice(0, 4)}.${s.slice(4, 6)}.${s.slice(6, 8)}`;
+      }
+      return s.replace(/-/g, '.');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-ink-primary text-pure text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg transition-opacity duration-200';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 220);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 4. LEFT COLUMN: PERSONAL LEGO PRICE TRACKER RENDERING
+    // =========================================================================
+    function renderSparkline(history, retailPrice) {
+      if (!Array.isArray(history) || history.length < 2) {
+        return `<div class="h-7 flex items-center text-[10px] text-ink-faint">시세 기록 1건</div>`;
+      }
+      const ordered = [...history].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const vals = ordered.map(h => Number(h.price));
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const range = max - min || 1;
+      const w = 160;
+      const h = 26;
+      const pad = 3;
+
+      const pts = vals.map((p, idx) => {
+        const x = pad + (idx / (vals.length - 1)) * (w - pad * 2);
+        const y = pad + (h - pad * 2) - ((p - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      const last = vals[vals.length - 1];
+      const stroke = last <= Number(retailPrice) ? '#1D4ED8' : '#B91C1C';
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-7 overflow-visible" aria-hidden="true">
+          <polyline fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" opacity="0.85" />
+        </svg>
+      `;
+    }
+
+    function renderKPIs() {
+      const sets = personalStore.sets;
+      document.getElementById('kpi-total').textContent = sets.length;
+      document.getElementById('kpi-bookmark').textContent = sets.filter(s => s.bookmarked).length;
+      document.getElementById('kpi-target').textContent = sets.filter(isTargetReached).length;
+
+      const avgEl = document.getElementById('kpi-avg-rate');
+      if (sets.length === 0) {
+        avgEl.textContent = '0.0%';
+        avgEl.className = 'text-2xl font-bold text-ink-primary tabular-nums';
+      } else {
+        const avg = sets.reduce((acc, s) => acc + calcRate(s.retailPrice, s.currentPrice), 0) / sets.length;
+        avgEl.textContent = `${avg > 0 ? '+' : ''}${avg.toFixed(1)}%`;
+        avgEl.className = `text-2xl font-bold tabular-nums ${avg <= 0 ? 'text-discount' : 'text-premium'}`;
+      }
+    }
+
+    function renderSetGrid() {
+      const grid = document.getElementById('set-grid');
+      const emptyEl = document.getElementById('set-grid-empty');
+      const countEl = document.getElementById('visible-count');
+
+      const q = uiState.search.trim().toLowerCase();
+      let list = personalStore.sets.filter(s => {
+        if (uiState.filter === 'active' && s.status !== 'active') return false;
+        if (uiState.filter === 'retiring' && s.status !== 'retiring') return false;
+        if (uiState.filter === 'retired' && s.status !== 'retired') return false;
+        if (uiState.filter === 'bookmarked' && !s.bookmarked) return false;
+        if (uiState.filter === 'target' && !isTargetReached(s)) return false;
+
+        if (q) {
+          const hay = `${s.id} ${s.name} ${s.theme}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (uiState.sort === 'discount') {
+          return calcRate(a.retailPrice, a.currentPrice) - calcRate(b.retailPrice, b.currentPrice);
+        }
+        if (uiState.sort === 'retiring') {
+          const order = { retiring: 0, retired: 1, active: 2 };
+          return (order[a.status] ?? 9) - (order[b.status] ?? 9);
+        }
+        if (uiState.sort === 'priceAsc') {
+          return Number(a.currentPrice) - Number(b.currentPrice);
+        }
+        if (uiState.sort === 'recent') {
+          return getLatestDate(b).localeCompare(getLatestDate(a));
+        }
+        return 0;
+      });
+
+      countEl.textContent = `${list.length}개 표시`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      grid.innerHTML = list.map(set => {
+        const statusMeta = getStatusMeta(set.status);
+        const rate = calcRate(set.retailPrice, set.currentPrice);
+        const rateText = `${rate > 0 ? '+' : ''}${rate.toFixed(1)}%`;
+        const rateCls = rate <= 0 ? 'text-discount bg-blue-50/60' : 'text-premium bg-red-50/60';
+        const targetHit = isTargetReached(set);
+        const lastDate = getLatestDate(set);
+        const shopUrl = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent('레고 ' + set.id)}`;
+        const isQuickOpen = uiState.quickLogSetId === String(set.id);
+
+        return `
+          <article
+            data-set-id="${escapeHTML(set.id)}"
+            tabindex="0"
+            role="button"
+            class="set-card p-4 sm:p-5 rounded-xl bg-pure border border-hairline hover:border-[#CCCCCC] hover:shadow-[0_4px_16px_rgba(0,0,0,0.03)] transition flex flex-col justify-between gap-3.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-ink-primary/15"
+          >
+            <div>
+              <!-- Top Row: Set Number, Series, Status Tag & Bookmark -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-ink-primary tabular-nums">${escapeHTML(set.id)}</span>
+                  <span class="text-[11px] text-ink-muted truncate">${escapeHTML(set.theme)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${statusMeta.cls}">${statusMeta.label}</span>
+                  <button
+                    type="button"
+                    data-bookmark-id="${escapeHTML(set.id)}"
+                    aria-label="관심 세트 토글"
+                    class="card-action w-7 h-7 rounded-lg hover:bg-subtle flex items-center justify-center text-ink-muted hover:text-ink-primary transition cursor-pointer"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${set.bookmarked ? '#111111' : 'none'}" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Set Name -->
+              <h3 class="mt-2 text-sm font-bold text-ink-primary leading-snug line-clamp-1">
+                ${escapeHTML(set.name)}
+              </h3>
+
+              <!-- Current Lowest Price, MSRP & Rate -->
+              <div class="mt-3 flex items-end justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] text-ink-muted line-through tabular-nums">정가 ${formatKRW(set.retailPrice)}</span>
+                  <span class="block text-lg font-extrabold text-ink-primary tabular-nums mt-0.5">${formatKRW(set.currentPrice)}</span>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums ${rateCls}">정가 대비 ${rateText}</span>
+                  ${targetHit ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]">목표가 도달</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini SVG Sparkline & Dates -->
+            <div class="pt-2.5 border-t border-hairline/80 space-y-1.5">
+              ${renderSparkline(set.history, set.retailPrice)}
+              <div class="flex items-center justify-between text-[10px] text-ink-faint tabular-nums">
+                <span>최근 기록 ${escapeHTML(lastDate.replace(/-/g, '.'))}</span>
+                <span>${set.eolDate ? `단종 예정 ${escapeHTML(set.eolDate)}` : ''}</span>
+              </div>
+            </div>
+
+            <!-- Quick Actions: Naver Shopping Direct Check + Expandable Price Log -->
+            <div class="pt-2.5 border-t border-hairline/80 flex items-center gap-2">
+              <a
+                href="${shopUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-action flex-1 inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg bg-subtle hover:bg-hairline/50 border border-hairline text-[11px] font-semibold text-ink-primary transition"
+              >
+                <span>네이버 쇼핑 확인</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-quicklog-toggle="${escapeHTML(set.id)}"
+                class="card-action inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg ${isQuickOpen ? 'bg-ink-primary text-pure' : 'bg-pure hover:bg-subtle text-ink-primary border border-hairline'} text-[11px] font-semibold transition cursor-pointer"
+              >
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span>가격 기록</span>
+              </button>
+            </div>
+
+            <!-- Inline Expandable Quick Price Log Form -->
+            ${isQuickOpen ? `
+              <form data-quicklog-form="${escapeHTML(set.id)}" class="card-action pt-2.5 border-t border-hairline space-y-2">
+                <div class="flex gap-1.5">
+                  <input
+                    name="price"
+                    type="number"
+                    min="1000"
+                    step="100"
+                    required
+                    value="${Number(set.currentPrice)}"
+                    placeholder="오늘 최저가(원)"
+                    class="quick-price-input w-full h-8 bg-subtle focus:bg-pure text-ink-primary text-xs rounded-lg px-2.5 border border-hairline focus:border-ink-primary focus:outline-none tabular-nums"
+                  />
+                  <input
+                    name="memo"
+                    type="text"
+                    maxlength="24"
+                    placeholder="판매처 메모"
+                    class="w-28 shrink-0 h-8 bg-subtle focus:bg-pure text-ink-primary text-xs rounded-lg px-2.5 border border-hairline focus:border-ink-primary focus:outline-none"
+                  />
+                </div>
+                <div class="flex items-center justify-end gap-1.5">
+                  <button type="button" data-quicklog-cancel class="px-2.5 h-7 rounded-md bg-pure border border-hairline text-[11px] font-medium text-ink-muted hover:text-ink-primary cursor-pointer">취소</button>
+                  <button type="submit" class="px-3 h-7 rounded-md bg-ink-primary hover:bg-black/85 text-pure text-[11px] font-semibold cursor-pointer">저장</button>
+                </div>
+              </form>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      // Attach Card Event Listeners
+      grid.querySelectorAll('.set-card').forEach(card => {
+        const id = card.getAttribute('data-set-id');
+        card.addEventListener('click', e => {
+          if (e.target.closest('.card-action')) return;
+          openDetailModal(id);
+        });
+        card.addEventListener('keydown', e => {
+          if (e.target.closest('.card-action')) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetailModal(id);
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-bookmark-id]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleBookmark(btn.getAttribute('data-bookmark-id'));
+        });
+      });
+
+      grid.querySelectorAll('[data-quicklog-toggle]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-quicklog-toggle');
+          uiState.quickLogSetId = uiState.quickLogSetId === id ? null : id;
+          renderSetGrid();
+          if (uiState.quickLogSetId) {
+            const input = grid.querySelector(`[data-quicklog-form="${CSS.escape(id)}"] .quick-price-input`);
+            if (input) {
+              input.focus();
+              input.select();
+            }
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-quicklog-cancel]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          uiState.quickLogSetId = null;
+          renderSetGrid();
+        });
+      });
+
+      grid.querySelectorAll('[data-quicklog-form]').forEach(form => {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = form.getAttribute('data-quicklog-form');
+          const priceVal = Number(form.elements.price.value);
+          const memoVal = form.elements.memo.value.trim();
+          if (!priceVal || priceVal < 1000) return;
+          recordPriceLog(id, priceVal, memoVal);
+          uiState.quickLogSetId = null;
+          renderAllTracker();
+          showToast(`${id} 오늘 최저가(${formatKRW(priceVal)})를 로컬에 저장했습니다.`);
+        });
+      });
+    }
+
+    function recordPriceLog(setId, price, memo = '') {
+      const set = personalStore.sets.find(s => String(s.id) === String(setId));
+      if (!set) return;
+      const today = getTodayISO();
+      set.currentPrice = Number(price);
+      if (!Array.isArray(set.history)) set.history = [];
+      const existingIdx = set.history.findIndex(h => h.date === today);
+      const entry = { date: today, price: Number(price), memo: memo || '직접 기록' };
+      if (existingIdx >= 0) {
+        set.history[existingIdx] = entry;
+      } else {
+        set.history.push(entry);
+      }
+      set.history.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      savePersonalStore();
+    }
+
+    function renderAllTracker() {
+      renderKPIs();
+      renderSetGrid();
+      // Refresh blog feed set-chip highlights if sets changed
+      if (liveBlogItems.length > 0) renderBlogPanel();
+    }
+
+    // =========================================================================
+    // 5. QUOTA GUARD, 5-MIN VOLATILE RAM CACHE & 10-SEC COOLDOWN
+    // =========================================================================
+    function isGasConfigured() {
+      return Boolean((personalStore.config.gasProxyUrl || '').trim());
+    }
+
+    function updateQuotaUI() {
+      const used = Number(quotaState.usedToday || 0);
+      const safeCap = Number(quotaState.dailySafeLimit || 500);
+      const naverFree = Number(quotaState.naverFreeDailyLimit || 25000);
+      const pctFree = (used / naverFree) * 100;
+      const pctSafeBar = Math.min((used / safeCap) * 100, 100);
+
+      // Header Compact Quota Badge
+      document.getElementById('header-quota-text').textContent =
+        `오늘 API ${used.toLocaleString('ko-KR')} / ${safeCap.toLocaleString('ko-KR')}건`;
+      const dot = document.getElementById('header-quota-dot');
+      dot.className = used >= safeCap
+        ? 'w-1.5 h-1.5 rounded-full bg-premium inline-block'
+        : 'w-1.5 h-1.5 rounded-full bg-ink-primary inline-block';
+
+      // Right Panel Quota Guard Bar
+      document.getElementById('quota-summary-text').textContent =
+        `오늘 호출: ${used.toLocaleString('ko-KR')} / ${safeCap.toLocaleString('ko-KR')}건 (무료 한도 ${naverFree.toLocaleString('ko-KR')}건의 ${pctFree.toFixed(2)}%)`;
+
+      const bar = document.getElementById('quota-progress-bar');
+      bar.style.width = `${pctSafeBar}%`;
+      bar.className = used >= safeCap
+        ? 'h-full bg-premium transition-all duration-300'
+        : 'h-full bg-ink-primary transition-all duration-300';
+
+      // Mode Indicator Badge
+      const modeBadge = document.getElementById('blog-mode-badge');
+      if (isGasConfigured()) {
+        modeBadge.textContent = '실시간 GAS 연동';
+        modeBadge.className = 'inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded bg-ink-primary text-pure';
+      } else {
+        modeBadge.textContent = '데모 모드 · 미연동';
+        modeBadge.className = 'inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline';
+      }
+
+      // Cache Reuse Badge
+      const cacheBadge = document.getElementById('blog-cache-badge');
+      cacheBadge.classList.toggle('hidden', !lastServedFromCache);
+    }
+
+    function updateRefreshButtonUI() {
+      const btn = document.getElementById('blog-refresh-btn');
+      const icon = document.getElementById('blog-refresh-icon');
+      const label = document.getElementById('blog-refresh-label');
+
+      if (isBlogLoading) {
+        btn.disabled = true;
+        icon.classList.add('animate-spin');
+        label.textContent = '조회 중';
+      } else if (cooldownRemaining > 0) {
+        btn.disabled = true;
+        icon.classList.remove('animate-spin');
+        label.textContent = `${cooldownRemaining}초 후 갱신`;
+      } else {
+        btn.disabled = false;
+        icon.classList.remove('animate-spin');
+        label.textContent = '새로고침';
+      }
+    }
+
+    function startRefreshCooldown() {
+      if (cooldownTimerId) clearInterval(cooldownTimerId);
+      cooldownRemaining = REFRESH_COOLDOWN_SEC;
+      updateRefreshButtonUI();
+      cooldownTimerId = setInterval(() => {
+        cooldownRemaining -= 1;
+        if (cooldownRemaining <= 0) {
+          cooldownRemaining = 0;
+          clearInterval(cooldownTimerId);
+          cooldownTimerId = null;
+        }
+        updateRefreshButtonUI();
+      }, 1000);
+    }
+
+    function getValidRamCacheEntry(query) {
+      const key = query.trim().toLowerCase();
+      const entry = sessionRamCache.get(key);
+      if (!entry) return null;
+      if (Date.now() - entry.timestamp > RAM_CACHE_TTL_MS) {
+        sessionRamCache.delete(key);
+        return null;
+      }
+      return entry;
+    }
+
+    function setRamCacheEntry(query, items) {
+      const key = query.trim().toLowerCase();
+      sessionRamCache.set(key, {
+        items,
+        timestamp: Date.now()
+      });
+    }
+
+    function updateBlogChipsUI() {
+      document.querySelectorAll('.blog-chip').forEach(btn => {
+        const isMatch = btn.getAttribute('data-query') === activeBlogQuery;
+        btn.className = isMatch
+          ? 'blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ink-primary text-pure transition cursor-pointer'
+          : 'blog-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-pure text-ink-muted border border-hairline hover:text-ink-primary transition cursor-pointer';
+      });
+    }
+
+    function buildDemoBlogResults(query) {
+      const q = query.trim().toLowerCase();
+      const setNumMatch = q.match(/\b(\d{4,6})\b/);
+      const matched = DEMO_BLOG_POOL.filter(item => {
+        const text = `${item.title} ${item.description}`.toLowerCase();
+        if (setNumMatch) return text.includes(setNumMatch[1]);
+        const tokens = q.split(/\s+/).filter(t => t && t !== '레고');
+        if (tokens.length === 0) return true;
+        return tokens.some(t => text.includes(t));
+      });
+
+      if (matched.length > 0) return matched;
+
+      // Generate a realistic set-specific demo item if user queried a custom set number
+      if (setNumMatch) {
+        const num = setNumMatch[1];
+        const tracked = personalStore.sets.find(s => String(s.id) === num);
+        const titleName = tracked ? `${num} ${tracked.name}` : `레고 ${num}`;
+        return [
+          {
+            title: `[데모] ${titleName} 단종 일정 및 최근 시세 체크`,
+            description: `GAS 프록시 연동 전 데모 모드 응답입니다. 실제 연동 시 네이버 블로그에서 "${query}" 최신 게시글을 실시간으로 불러옵니다.`,
+            bloggername: 'BRIC_KOR_BRICK 데모',
+            postdate: getTodayISO().replace(/-/g, ''),
+            link: `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(query)}`
+          }
+        ];
+      }
+
+      return DEMO_BLOG_POOL.slice(0, 4);
+    }
+
+    async function fetchLiveBlogNews(query, options = {}) {
+      const { forceRefresh = false } = options;
+      const q = (query || '레고 단종').trim();
+      activeBlogQuery = q;
+      hasAttemptedBlogFetch = true;
+      updateBlogChipsUI();
+
+      // 1. Check 5-minute volatile RAM cache first (unless forced refresh)
+      if (!forceRefresh) {
+        const cached = getValidRamCacheEntry(q);
+        if (cached) {
+          liveBlogItems = cached.items;
+          blogErrorState = null;
+          lastServedFromCache = true;
+          lastBlogFetchedTime = new Date(cached.timestamp);
+          updateQuotaUI();
+          renderBlogPanel();
+          return;
+        }
+      }
+
+      // 2. Enforce cooldown on forced refresh
+      if (forceRefresh && cooldownRemaining > 0) {
+        showToast(`${cooldownRemaining}초 후 다시 갱신할 수 있습니다.`);
+        return;
+      }
+
+      isBlogLoading = true;
+      blogErrorState = null;
+      lastServedFromCache = false;
+      updateRefreshButtonUI();
+      updateQuotaUI();
+      renderBlogPanel();
+
+      const gasUrl = (personalStore.config.gasProxyUrl || '').trim();
+      const token = (personalStore.config.accessToken || '').trim();
+
+      // 3A. Demo Mode (no GAS URL configured)
+      if (!gasUrl) {
+        await new Promise(resolve => setTimeout(resolve, 260));
+        if (quotaState.usedToday >= quotaState.dailySafeLimit) {
+          liveBlogItems = [];
+          blogErrorState = {
+            code: 'DAILY_LIMIT_EXCEEDED',
+            message: `일일 안전 상한(${quotaState.dailySafeLimit}건)에 도달해 추가 호출을 차단했습니다.`
+          };
+        } else {
+          quotaState.usedToday += 1;
+          const items = buildDemoBlogResults(q).map(item => ({
+            title: cleanNaverText(item.title),
+            description: cleanNaverText(item.description),
+            bloggername: cleanNaverText(item.bloggername),
+            postdate: formatNaverDate(item.postdate),
+            link: sanitizeExternalUrl(item.link)
+          }));
+          liveBlogItems = items;
+          setRamCacheEntry(q, items);
+          lastBlogFetchedTime = new Date();
+        }
+
+        isBlogLoading = false;
+        startRefreshCooldown();
+        updateQuotaUI();
+        renderBlogPanel();
+        return;
+      }
+
+      // 3B. Live Google Apps Script Proxy Request
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const requestUrl =
+          `${gasUrl}${sep}query=${encodeURIComponent(q)}&display=15&sort=date&token=${encodeURIComponent(token)}`;
+
+        const res = await fetch(requestUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // Update quota counters from GAS server response if provided
+        if (data && data.quota) {
+          if (typeof data.quota.usedToday === 'number') quotaState.usedToday = data.quota.usedToday;
+          if (typeof data.quota.dailySafeLimit === 'number') quotaState.dailySafeLimit = data.quota.dailySafeLimit;
+          if (typeof data.quota.naverFreeDailyLimit === 'number') quotaState.naverFreeDailyLimit = data.quota.naverFreeDailyLimit;
+          if (typeof data.quota.gasFreeDailyLimit === 'number') quotaState.gasFreeDailyLimit = data.quota.gasFreeDailyLimit;
+        }
+
+        if (data && data.error) {
+          liveBlogItems = [];
+          blogErrorState = {
+            code: data.code || 'API_ERROR',
+            message: data.message || 'GAS 프록시에서 오류가 반환되었습니다.'
+          };
+        } else {
+          const rawItems = Array.isArray(data?.items)
+            ? data.items
+            : (Array.isArray(data?.data?.items) ? data.data.items : null);
+
+          if (!rawItems) {
+            throw new Error('올바른 네이버 블로그 검색 응답 형식이 아닙니다.');
+          }
+
+          // Store strictly in volatile JS RAM only
+          const normalized = rawItems.map(item => ({
+            title: cleanNaverText(item.title),
+            description: cleanNaverText(item.description),
+            bloggername: cleanNaverText(item.bloggername || '네이버 블로그'),
+            postdate: formatNaverDate(item.postdate),
+            link: sanitizeExternalUrl(item.link)
+          }));
+
+          liveBlogItems = normalized;
+          setRamCacheEntry(q, normalized);
+          lastBlogFetchedTime = new Date();
+          blogErrorState = null;
+
+          // Fallback increment if GAS didn't include a quota object
+          if (!data?.quota) {
+            quotaState.usedToday += 1;
+          }
+        }
+      } catch (err) {
+        liveBlogItems = [];
+        blogErrorState = {
+          code: 'NETWORK_ERROR',
+          message: err.message || 'GAS 프록시 요청에 실패했습니다.'
+        };
+      } finally {
+        isBlogLoading = false;
+        startRefreshCooldown();
+        updateQuotaUI();
+        renderBlogPanel();
+      }
+    }
+
+    function extractTrackedSetMatches(text) {
+      if (!text) return [];
+      const matches = [];
+      for (const set of personalStore.sets) {
+        const idStr = String(set.id).trim();
+        if (!idStr) continue;
+        const regex = new RegExp(`(?<!\\d)${idStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`);
+        if (regex.test(text)) {
+          matches.push(set);
+        }
+      }
+      return matches;
+    }
+
+    function renderBlogPanel() {
+      const container = document.getElementById('blog-panel-body');
+      const statusEl = document.getElementById('blog-live-status');
+      const countEl = document.getElementById('blog-result-count');
+
+      // State 0: Startup Auto-Fetch Disabled & No Query Yet
+      if (!hasAttemptedBlogFetch && !isBlogLoading) {
+        statusEl.textContent = '시작 자동 조회 꺼짐 (0건 소모)';
+        countEl.textContent = '';
+        container.innerHTML = `
+          <div class="p-5 rounded-xl bg-pure border border-hairline text-center space-y-3">
+            <p class="text-xs font-semibold text-ink-primary">자동 조회가 꺼져 있습니다 (0건 소모)</p>
+            <p class="text-[11px] text-ink-muted leading-relaxed">
+              위 키워드 칩을 누르거나 새로고침 버튼을 클릭할 때만 실시간으로 네이버 블로그를 조회합니다.
+            </p>
+            <button id="manual-initial-fetch-btn" type="button" class="px-4 h-8 rounded-lg bg-ink-primary hover:bg-black/85 text-pure text-xs font-semibold transition cursor-pointer">
+              기본 단종 피드 1회 조회
+            </button>
+          </div>
+        `;
+        document.getElementById('manual-initial-fetch-btn')?.addEventListener('click', () => {
+          fetchLiveBlogNews(activeBlogQuery, { forceRefresh: false });
+        });
+        return;
+      }
+
+      // State 1: Loading Skeleton
+      if (isBlogLoading) {
+        statusEl.textContent = `"${activeBlogQuery}" 실시간 조회 중...`;
+        countEl.textContent = '';
+        container.innerHTML = [1, 2, 3].map(() => `
+          <div class="p-3.5 rounded-xl bg-pure border border-hairline animate-pulse space-y-2">
+            <div class="h-3 w-28 bg-subtle rounded"></div>
+            <div class="h-3.5 w-full bg-subtle rounded"></div>
+            <div class="h-3 w-4/5 bg-subtle rounded"></div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      // State 2: Structured Error Alert (UNAUTHORIZED / DAILY_LIMIT_EXCEEDED / NETWORK)
+      if (blogErrorState) {
+        statusEl.textContent = '조회 차단 또는 오류';
+        countEl.textContent = '';
+
+        let title = '프록시 호출 오류';
+        let detail = blogErrorState.message;
+        if (blogErrorState.code === 'DAILY_LIMIT_EXCEEDED') {
+          title = '일일 안전 상한 도달 (DAILY_LIMIT_EXCEEDED)';
+          detail = blogErrorState.message || '오늘 설정된 일일 안전 호출 상한에 도달하여 추가 API 호출을 차단했습니다. 내일 0시에 자동 초기화됩니다.';
+        } else if (blogErrorState.code === 'UNAUTHORIZED') {
+          title = '액세스 토큰 인증 실패 (UNAUTHORIZED)';
+          detail = 'GAS 스크립트의 ACCESS_TOKEN과 입력된 개인 토큰이 일치하지 않습니다. 연동 설정에서 토큰을 확인해 주세요.';
+        }
+
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-pure border border-ink-primary/25 space-y-3">
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-ink-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <div class="space-y-1 min-w-0">
+                <p class="text-xs font-bold text-ink-primary">${escapeHTML(title)}</p>
+                <p class="text-[11px] text-ink-muted leading-relaxed">${escapeHTML(detail)}</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="error-open-settings-btn" type="button" class="flex-1 h-8 rounded-lg bg-ink-primary text-pure text-xs font-semibold cursor-pointer">연동 · 쿼터 설정</button>
+              <a href="https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(activeBlogQuery)}" target="_blank" rel="noopener noreferrer" class="flex-1 h-8 rounded-lg bg-pure border border-hairline text-ink-primary text-xs font-semibold inline-flex items-center justify-center">네이버 직접 검색</a>
+            </div>
+          </div>
+        `;
+        document.getElementById('error-open-settings-btn')?.addEventListener('click', () => openSettingsModal('gas'));
+        return;
+      }
+
+      // State 3: Empty Items
+      if (liveBlogItems.length === 0) {
+        statusEl.textContent = `"${activeBlogQuery}" 결과 없음`;
+        countEl.textContent = '0건';
+        container.innerHTML = `
+          <div class="p-6 rounded-xl bg-pure border border-hairline text-center space-y-2">
+            <p class="text-xs font-semibold text-ink-primary">"${escapeHTML(activeBlogQuery)}" 검색 결과가 없습니다.</p>
+            <a href="https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(activeBlogQuery)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-semibold text-ink-muted underline hover:text-ink-primary">
+              네이버 블로그에서 직접 검색
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      // State 4: Render Live Blog Cards (Volatile RAM Only)
+      const timeStr = lastBlogFetchedTime
+        ? `${String(lastBlogFetchedTime.getHours()).padStart(2, '0')}:${String(lastBlogFetchedTime.getMinutes()).padStart(2, '0')}`
+        : '';
+      statusEl.textContent = `"${activeBlogQuery}" · ${lastServedFromCache ? '메모리 캐시' : '실시간 조회'} ${timeStr}`;
+      countEl.textContent = `${liveBlogItems.length}건`;
+
+      container.innerHTML = liveBlogItems.map(item => {
+        const matchedSets = extractTrackedSetMatches(`${item.title} ${item.description}`);
+        const setChipsHTML = matchedSets.length > 0
+          ? `<div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              ${matchedSets.map(s => `
+                <button
+                  type="button"
+                  data-open-tracked-set="${escapeHTML(s.id)}"
+                  class="px-2 py-0.5 rounded bg-subtle hover:bg-ink-primary hover:text-pure border border-hairline text-[10px] font-bold text-ink-primary tabular-nums transition cursor-pointer"
+                >#${escapeHTML(s.id)}</button>
+              `).join('')}
+            </div>`
+          : '';
+
+        return `
+          <article class="p-3.5 rounded-xl bg-pure border border-hairline hover:border-[#CCCCCC] transition space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-ink-muted">
+              <span class="font-medium truncate">${escapeHTML(item.bloggername)}</span>
+              <span class="tabular-nums shrink-0 text-ink-faint">${escapeHTML(item.postdate)}</span>
+            </div>
+
+            <a
+              href="${escapeHTML(item.link)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-xs font-bold text-ink-primary hover:underline leading-snug"
+            >
+              ${escapeHTML(item.title)}
+            </a>
+
+            <p class="text-[11px] text-ink-muted leading-relaxed line-clamp-2">
+              ${escapeHTML(item.description)}
+            </p>
+
+            ${setChipsHTML}
+
+            <div class="pt-1.5 border-t border-hairline/70 flex items-center justify-between gap-2 text-[10px] text-ink-faint">
+              <span>출처: 네이버 블로그 검색</span>
+              <a
+                href="${escapeHTML(item.link)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-semibold text-ink-muted hover:text-ink-primary"
+              >
+                <span>원문 보기</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-open-tracked-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openDetailModal(btn.getAttribute('data-open-tracked-set'));
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. DETAIL MODAL & INTERACTIVE SVG CHART
+    // =========================================================================
+    function renderDetailChart(set) {
+      const wrap = document.getElementById('detail-chart-wrap');
+      const dateEl = document.getElementById('chart-tooltip-date');
+      const priceEl = document.getElementById('chart-tooltip-price');
+      const targetLegend = document.getElementById('chart-target-legend');
+
+      const hasTarget = set.targetPrice && Number(set.targetPrice) > 0;
+      targetLegend.classList.toggle('hidden', !hasTarget);
+
+      const history = Array.isArray(set.history) && set.history.length
+        ? [...set.history].sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        : [{ date: getTodayISO(), price: set.currentPrice, memo: '' }];
+
+      const allVals = [...history.map(h => Number(h.price)), Number(set.retailPrice)];
+      if (hasTarget) allVals.push(Number(set.targetPrice));
+
+      const minVal = Math.min(...allVals) * 0.94;
+      const maxVal = Math.max(...allVals) * 1.05;
+      const range = maxVal - minVal || 1;
+
+      const W = 560;
+      const H = 172;
+      const pL = 16;
+      const pR = 16;
+      const pT = 22;
+      const pB = 26;
+      const plotW = W - pL - pR;
+      const plotH = H - pT - pB;
+
+      const getX = idx => history.length === 1 ? pL + plotW / 2 : pL + (idx / (history.length - 1)) * plotW;
+      const getY = val => pT + plotH - ((val - minVal) / range) * plotH;
+
+      const retailY = getY(Number(set.retailPrice));
+      const targetY = hasTarget ? getY(Number(set.targetPrice)) : null;
+
+      const pts = history.map((h, idx) => ({
+        x: getX(idx),
+        y: getY(Number(h.price)),
+        date: h.date,
+        price: Number(h.price),
+        memo: h.memo || ''
+      }));
+
+      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const last = pts[pts.length - 1];
+      const lastRate = calcRate(set.retailPrice, last.price);
+
+      dateEl.textContent = last.memo ? `${last.date} · ${last.memo}` : last.date;
+      priceEl.textContent = `${formatKRW(last.price)} (${lastRate > 0 ? '+' : ''}${lastRate.toFixed(1)}%)`;
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible select-none">
+          <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#EAEAEA" stroke-width="1" />
+          <line x1="${pL}" y1="${pT + plotH / 2}" x2="${W - pR}" y2="${pT + plotH / 2}" stroke="#EAEAEA" stroke-width="1" />
+          <line x1="${pL}" y1="${pT + plotH}" x2="${W - pR}" y2="${pT + plotH}" stroke="#EAEAEA" stroke-width="1" />
+
+          <!-- Official MSRP Baseline -->
+          <line x1="${pL}" y1="${retailY}" x2="${W - pR}" y2="${retailY}" stroke="#8E8E8E" stroke-width="1.2" stroke-dasharray="4 4" />
+          <text x="${W - pR}" y="${retailY - 5}" text-anchor="end" fill="#666666" font-size="10" font-weight="600">
+            출시가 ${formatKRW(set.retailPrice)}
+          </text>
+
+          <!-- Target Price Dashed Line -->
+          ${hasTarget ? `
+            <line x1="${pL}" y1="${targetY}" x2="${W - pR}" y2="${targetY}" stroke="#1F5C3F" stroke-width="1.2" stroke-dasharray="3 3" />
+            <text x="${pL}" y="${targetY - 5}" text-anchor="start" fill="#1F5C3F" font-size="10" font-weight="600">
+              목표가 ${formatKRW(set.targetPrice)}
+            </text>
+          ` : ''}
+
+          <!-- Trend Polyline -->
+          ${pts.length > 1 ? `<polyline fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+
+          <!-- Interactive Data Points -->
+          ${pts.map((p, idx) => `
+            <g class="chart-pt cursor-pointer" data-idx="${idx}">
+              <text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#8E8E8E" font-size="10">
+                ${escapeHTML(p.date.length >= 10 ? p.date.slice(5) : p.date)}
+              </text>
+              <circle cx="${p.x}" cy="${p.y}" r="15" fill="transparent" />
+              <circle id="cpt-outer-${idx}" cx="${p.x}" cy="${p.y}" r="${idx === pts.length - 1 ? 6 : 0}" fill="#111111" fill-opacity="0.12" />
+              <circle id="cpt-inner-${idx}" cx="${p.x}" cy="${p.y}" r="${idx === pts.length - 1 ? 3.5 : 2.8}" fill="${idx === pts.length - 1 ? '#111111' : '#FFFFFF'}" stroke="#111111" stroke-width="1.5" />
+            </g>
+          `).join('')}
+        </svg>
+      `;
+
+      wrap.querySelectorAll('.chart-pt').forEach(node => {
+        const selectPoint = () => {
+          const idx = Number(node.getAttribute('data-idx'));
+          const pt = pts[idx];
+          const r = calcRate(set.retailPrice, pt.price);
+          dateEl.textContent = pt.memo ? `${pt.date} · ${pt.memo}` : pt.date;
+          priceEl.textContent = `${formatKRW(pt.price)} (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`;
+
+          pts.forEach((_, i) => {
+            const outer = document.getElementById(`cpt-outer-${i}`);
+            const inner = document.getElementById(`cpt-inner-${i}`);
+            if (i === idx) {
+              outer.setAttribute('r', '6');
+              inner.setAttribute('r', '3.8');
+              inner.setAttribute('fill', '#111111');
+            } else {
+              outer.setAttribute('r', '0');
+              inner.setAttribute('r', '2.8');
+              inner.setAttribute('fill', '#FFFFFF');
+            }
+          });
+        };
+        node.addEventListener('mouseenter', selectPoint);
+        node.addEventListener('click', selectPoint);
+      });
+    }
+
+    function renderDetailHistoryTable(set) {
+      const tbody = document.getElementById('detail-history-tbody');
+      const ordered = [...(set.history || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+      if (ordered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-ink-muted">기록된 가격 내역이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = ordered.map(entry => {
+        const rate = calcRate(set.retailPrice, entry.price);
+        return `
+          <tr>
+            <td class="py-2 px-3 text-ink-muted tabular-nums whitespace-nowrap">${escapeHTML(entry.date)}</td>
+            <td class="py-2 px-3 text-ink-faint max-w-[160px] truncate">${escapeHTML(entry.memo || '직접 기록')}</td>
+            <td class="py-2 px-3 text-right font-bold text-ink-primary tabular-nums whitespace-nowrap">${formatKRW(entry.price)}</td>
+            <td class="py-2 px-3 text-right font-semibold tabular-nums whitespace-nowrap ${rate <= 0 ? 'text-discount' : 'text-premium'}">${rate > 0 ? '+' : ''}${rate.toFixed(1)}%</td>
+            <td class="py-2 px-2 text-right">
+              ${ordered.length > 1 ? `
+                <button type="button" data-del-log-date="${escapeHTML(entry.date)}" aria-label="기록 삭제" class="text-ink-faint hover:text-premium transition cursor-pointer p-1">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              ` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-del-log-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetDate = btn.getAttribute('data-del-log-date');
+          set.history = set.history.filter(h => h.date !== targetDate);
+          if (set.history.length > 0) {
+            const latest = [...set.history].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+            set.currentPrice = Number(latest.price);
+          }
+          savePersonalStore();
+          renderAllTracker();
+          openDetailModal(set.id);
+          showToast(`${targetDate} 기록을 삭제했습니다.`);
+        });
+      });
+    }
+
+    function updateDetailBookmarkIcon(bookmarked) {
+      document.getElementById('detail-bookmark-btn').innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="${bookmarked ? '#111111' : 'none'}" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+      `;
+    }
+
+    function openDetailModal(setId) {
+      const set = personalStore.sets.find(s => String(s.id) === String(setId));
+      if (!set) return;
+      uiState.activeDetailId = String(set.id);
+
+      document.getElementById('detail-delete-btn').classList.remove('hidden');
+      document.getElementById('detail-delete-confirm').classList.add('hidden');
+      document.getElementById('detail-delete-confirm').classList.remove('flex');
+
+      const statusMeta = getStatusMeta(set.status);
+      document.getElementById('detail-id').textContent = set.id;
+      document.getElementById('detail-theme').textContent = set.theme;
+      const statusBadge = document.getElementById('detail-status-badge');
+      statusBadge.textContent = statusMeta.label;
+      statusBadge.className = `ml-1 text-[11px] font-semibold px-2 py-0.5 rounded-md ${statusMeta.cls}`;
+
+      document.getElementById('detail-target-badge').classList.toggle('hidden', !isTargetReached(set));
+      document.getElementById('detail-name').textContent = set.name;
+      document.getElementById('detail-eol').textContent = set.eolDate ? `단종 예정: ${set.eolDate}` : '단종 일정 미정';
+
+      updateDetailBookmarkIcon(set.bookmarked);
+
+      const rate = calcRate(set.retailPrice, set.currentPrice);
+      document.getElementById('detail-current-price').textContent = formatKRW(set.currentPrice);
+      document.getElementById('detail-retail-price').textContent = formatKRW(set.retailPrice);
+      const rateEl = document.getElementById('detail-rate');
+      rateEl.textContent = `${rate > 0 ? '+' : ''}${rate.toFixed(1)}%`;
+      rateEl.className = `mt-1 text-sm font-bold tabular-nums block ${rate <= 0 ? 'text-discount' : 'text-premium'}`;
+      document.getElementById('detail-target-display').textContent = set.targetPrice ? formatKRW(set.targetPrice) : '미설정';
+
+      document.getElementById('detail-target-input').value = set.targetPrice || '';
+      document.getElementById('detail-log-price').value = '';
+      document.getElementById('detail-log-memo').value = '';
+
+      // On-demand blog lookup button hint (check if cached in volatile RAM)
+      const onDemandQuery = `레고 ${set.id} 단종`;
+      const isCached = Boolean(getValidRamCacheEntry(onDemandQuery));
+      document.getElementById('detail-ondemand-blog-label').textContent = '이 세트 단종 블로그 조회 (1건 소모)';
+      document.getElementById('detail-ondemand-cache-hint').textContent = isCached
+        ? '5분 RAM 캐시 재사용 · 0건 소모'
+        : '우측 패널에 실시간 표시';
+
+      // External Links
+      document.getElementById('link-naver-shop').href = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent('레고 ' + set.id)}`;
+      document.getElementById('link-naver-blog').href = `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent('레고 ' + set.id + ' 단종')}`;
+      document.getElementById('link-bricklink').href = `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(set.id)}-1#T=P`;
+      document.getElementById('link-brickset').href = `https://brickset.com/sets/${encodeURIComponent(set.id)}-1`;
+
+      renderDetailChart(set);
+      renderDetailHistoryTable(set);
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      uiState.activeDetailId = null;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleBookmark(setId) {
+      const set = personalStore.sets.find(s => String(s.id) === String(setId));
+      if (!set) return;
+      set.bookmarked = !set.bookmarked;
+      savePersonalStore();
+      renderAllTracker();
+      if (uiState.activeDetailId === String(set.id)) updateDetailBookmarkIcon(set.bookmarked);
+      showToast(set.bookmarked ? `${set.id} 관심 세트에 추가했습니다.` : `${set.id} 관심 세트에서 해제했습니다.`);
+    }
+
+    // =========================================================================
+    // 7. ADD / EDIT SET MODAL
+    // =========================================================================
+    function openSetFormModal(mode, setId = null) {
+      const modal = document.getElementById('set-form-modal');
+      const form = document.getElementById('set-form');
+      const errEl = document.getElementById('sf-error');
+      const currentWrap = document.getElementById('sf-current-wrap');
+      const currentInput = document.getElementById('sf-current');
+
+      errEl.classList.add('hidden');
+      form.reset();
+      document.getElementById('sf-mode').value = mode;
+
+      if (mode === 'edit' && setId) {
+        const set = personalStore.sets.find(s => String(s.id) === String(setId));
+        if (!set) return;
+        document.getElementById('set-form-title').textContent = `${set.id} 세트 정보 수정`;
+        document.getElementById('sf-original-id').value = set.id;
+        document.getElementById('sf-id').value = set.id;
+        document.getElementById('sf-theme').value = set.theme;
+        document.getElementById('sf-name').value = set.name;
+        document.getElementById('sf-retail').value = set.retailPrice;
+        currentInput.value = set.currentPrice;
+        currentInput.required = false;
+        currentWrap.classList.add('opacity-60');
+        document.getElementById('sf-target').value = set.targetPrice || '';
+        document.getElementById('sf-status').value = set.status;
+        document.getElementById('sf-eol').value = set.eolDate || '';
+      } else {
+        document.getElementById('set-form-title').textContent = '새 레고 세트 추가';
+        document.getElementById('sf-original-id').value = '';
+        currentInput.required = true;
+        currentWrap.classList.remove('opacity-60');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSetFormModal() {
+      const modal = document.getElementById('set-form-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 8. INTEGRATION, QUOTA SIMULATOR & BACKUP MODAL
+    // =========================================================================
+    function switchSettingsTab(tab) {
+      const tabs = {
+        gas: { btn: document.getElementById('tab-gas-btn'), pane: document.getElementById('pane-gas') },
+        sim: { btn: document.getElementById('tab-sim-btn'), pane: document.getElementById('pane-sim') },
+        backup: { btn: document.getElementById('tab-backup-btn'), pane: document.getElementById('pane-backup') }
+      };
+      Object.entries(tabs).forEach(([key, obj]) => {
+        const active = key === tab;
+        obj.btn.className = active
+          ? 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold bg-pure text-ink-primary shadow-sm border border-hairline/70 transition cursor-pointer'
+          : 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold text-ink-muted hover:text-ink-primary transition cursor-pointer';
+        obj.pane.classList.toggle('hidden', !active);
+      });
+      if (tab === 'sim') updateSimulator();
+    }
+
+    function openSettingsModal(defaultTab = 'gas') {
+      document.getElementById('gas-url-input').value = personalStore.config.gasProxyUrl || '';
+      document.getElementById('gas-token-input').value = personalStore.config.accessToken || '';
+      document.getElementById('gas-autofetch-toggle').checked = Boolean(personalStore.config.autoFetchOnLoad);
+
+      const badge = document.getElementById('gas-test-badge');
+      if (isGasConfigured()) {
+        badge.textContent = 'GAS URL 설정됨';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]';
+      } else {
+        badge.textContent = '데모 모드';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline';
+      }
+
+      document.getElementById('gas-test-result').classList.add('hidden');
+      document.getElementById('reset-sample-btn').classList.remove('hidden');
+      document.getElementById('reset-sample-confirm').classList.add('hidden');
+      document.getElementById('reset-sample-confirm').classList.remove('flex');
+
+      switchSettingsTab(defaultTab);
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Monthly API Call Simulator Logic
+    function updateSimulator() {
+      const sets = Math.min(500, Math.max(10, Number(document.getElementById('sim-sets-num').value) || 10));
+      const visits = Math.min(20, Math.max(1, Number(document.getElementById('sim-visits-num').value) || 1));
+      const extra = Math.min(30, Math.max(0, Number(document.getElementById('sim-extra-num').value) || 0));
+
+      // 1) BRIC_KOR_BRICK Efficient Architecture: 1 common feed per visit + manual on-demand lookups
+      const ecoDaily = visits + extra;
+      const ecoMonthly = ecoDaily * 30;
+      const ecoNaverPct = (ecoMonthly / 775000) * 100;
+
+      // 2) Naive Full-Set Auto-Polling: every set queried on every visit
+      const naiveDaily = sets * visits;
+      const naiveMonthly = naiveDaily * 30;
+      const naiveNaverPct = (naiveMonthly / 775000) * 100;
+
+      document.getElementById('sim-eco-daily').textContent = `${ecoDaily.toLocaleString('ko-KR')}건`;
+      document.getElementById('sim-eco-monthly').textContent = `${ecoMonthly.toLocaleString('ko-KR')}건`;
+      document.getElementById('sim-eco-pct').textContent = `${ecoNaverPct.toFixed(3)}%`;
+
+      document.getElementById('sim-naive-daily').textContent = `${naiveDaily.toLocaleString('ko-KR')}건`;
+      document.getElementById('sim-naive-monthly').textContent = `${naiveMonthly.toLocaleString('ko-KR')}건`;
+      document.getElementById('sim-naive-pct').textContent = `${naiveNaverPct.toFixed(2)}%`;
+
+      const naiveBadge = document.getElementById('sim-naive-badge');
+      if (naiveDaily > 20000) {
+        naiveBadge.textContent = 'GAS 한도 초과 위험';
+        naiveBadge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-50 text-premium border border-red-200';
+      } else if (naiveDaily > 500) {
+        naiveBadge.textContent = '과다 호출';
+        naiveBadge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FBF8F3] text-[#7A5422] border border-[#ECE2D0]';
+      } else {
+        naiveBadge.textContent = '비효율';
+        naiveBadge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-pure text-ink-muted border border-hairline';
+      }
+
+      const savedPct = naiveMonthly > 0 ? Math.max(0, (1 - ecoMonthly / naiveMonthly) * 100) : 0;
+      document.getElementById('sim-saving-text').textContent =
+        naiveMonthly > ecoMonthly ? `전체 자동 조회 대비 ${savedPct.toFixed(1)}% 절감` : '최소 호출 유지 중';
+
+      const gasPct = (ecoDaily / 20000) * 100;
+      const naverDayPct = (ecoDaily / 25000) * 100;
+      const naverMonthPct = (ecoMonthly / 775000) * 100;
+
+      document.getElementById('sim-bar-gas-label').textContent = `${ecoDaily.toLocaleString('ko-KR')} / 20,000건 (${gasPct.toFixed(3)}%)`;
+      document.getElementById('sim-bar-gas').style.width = `${Math.max(0.8, Math.min(gasPct, 100))}%`;
+
+      document.getElementById('sim-bar-naver-day-label').textContent = `${ecoDaily.toLocaleString('ko-KR')} / 25,000건 (${naverDayPct.toFixed(3)}%)`;
+      document.getElementById('sim-bar-naver-day').style.width = `${Math.max(0.8, Math.min(naverDayPct, 100))}%`;
+
+      document.getElementById('sim-bar-naver-month-label').textContent = `${ecoMonthly.toLocaleString('ko-KR')} / 775,000건 (${naverMonthPct.toFixed(3)}%)`;
+      document.getElementById('sim-bar-naver-month').style.width = `${Math.max(0.8, Math.min(naverMonthPct, 100))}%`;
+    }
+
+    // =========================================================================
+    // 9. EVENT BINDINGS
+    // =========================================================================
+    function setFilter(filter) {
+      uiState.filter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-ink-primary text-pure cursor-pointer'
+          : 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-pure text-ink-muted border border-hairline hover:text-ink-primary cursor-pointer';
+      });
+      renderSetGrid();
+    }
+
+    // Header Actions
+    document.getElementById('header-quota-badge').addEventListener('click', () => openSettingsModal('sim'));
+    document.getElementById('open-settings-btn').addEventListener('click', () => openSettingsModal('gas'));
+    document.getElementById('open-add-set-btn').addEventListener('click', () => openSetFormModal('add'));
+
+    // KPI Clickable Filters
+    document.getElementById('kpi-total-btn').addEventListener('click', () => setFilter('all'));
+    document.getElementById('kpi-bookmark-btn').addEventListener('click', () => setFilter('bookmarked'));
+    document.getElementById('kpi-target-btn').addEventListener('click', () => setFilter('target'));
+
+    // Tracker Search, Pills & Sort
+    document.getElementById('search-input').addEventListener('input', e => {
+      uiState.search = e.target.value;
+      renderSetGrid();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      uiState.sort = e.target.value;
+      renderSetGrid();
+    });
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
+    });
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      uiState.search = '';
+      document.getElementById('search-input').value = '';
+      setFilter('all');
+    });
+
+    // Right Panel: Keyword Chips, Manual Submit Search & Cooldown Refresh
+    document.querySelectorAll('.blog-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-query');
+        document.getElementById('blog-search-input').value = '';
+        fetchLiveBlogNews(q, { forceRefresh: false });
+      });
+    });
+
+    // Strictly submit-only search (never fires on keystroke/input)
+    document.getElementById('blog-search-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = document.getElementById('blog-search-input').value.trim();
+      if (!raw) return;
+      const query = /^\d{4,6}$/.test(raw) ? `레고 ${raw} 단종` : raw;
+      fetchLiveBlogNews(query, { forceRefresh: false });
+    });
+
+    document.getElementById('blog-refresh-btn').addEventListener('click', () => {
+      if (cooldownRemaining > 0 || isBlogLoading) return;
+      fetchLiveBlogNews(activeBlogQuery, { forceRefresh: true });
+    });
+
+    // Detail Modal Events
+    document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', e => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+    document.getElementById('detail-bookmark-btn').addEventListener('click', () => {
+      if (uiState.activeDetailId) toggleBookmark(uiState.activeDetailId);
+    });
+
+    // On-Demand Set Blog Lookup Button
+    document.getElementById('detail-ondemand-blog-btn').addEventListener('click', () => {
+      const setId = uiState.activeDetailId;
+      if (!setId) return;
+      const query = `레고 ${setId} 단종`;
+      const wasCached = Boolean(getValidRamCacheEntry(query));
+      closeDetailModal();
+      document.getElementById('blog-search-input').value = query;
+      fetchLiveBlogNews(query, { forceRefresh: false });
+      if (window.innerWidth < 1024) {
+        document.getElementById('blog-panel-aside').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showToast(wasCached
+        ? `${setId} 단종 블로그 결과를 메모리 캐시에서 불러왔습니다 (0건 소모).`
+        : `${setId} 단종 블로그 소식을 실시간으로 조회합니다.`);
+    });
+
+    document.getElementById('detail-log-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!uiState.activeDetailId) return;
+      const price = Number(document.getElementById('detail-log-price').value);
+      const memo = document.getElementById('detail-log-memo').value.trim();
+      if (!price || price < 1000) return;
+      recordPriceLog(uiState.activeDetailId, price, memo);
+      renderAllTracker();
+      openDetailModal(uiState.activeDetailId);
+      showToast(`${uiState.activeDetailId} 오늘 최저가(${formatKRW(price)})를 기록했습니다.`);
+    });
+
+    document.getElementById('detail-target-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const set = personalStore.sets.find(s => String(s.id) === uiState.activeDetailId);
+      if (!set) return;
+      const raw = document.getElementById('detail-target-input').value;
+      set.targetPrice = raw ? Number(raw) : null;
+      savePersonalStore();
+      renderAllTracker();
+      openDetailModal(set.id);
+      showToast(set.targetPrice ? `목표가를 ${formatKRW(set.targetPrice)}로 저장했습니다.` : '목표가를 해제했습니다.');
+    });
+
+    document.getElementById('detail-clear-target-btn').addEventListener('click', () => {
+      const set = personalStore.sets.find(s => String(s.id) === uiState.activeDetailId);
+      if (!set) return;
+      set.targetPrice = null;
+      savePersonalStore();
+      renderAllTracker();
+      openDetailModal(set.id);
+      showToast('목표가를 해제했습니다.');
+    });
+
+    document.getElementById('detail-edit-btn').addEventListener('click', () => {
+      const id = uiState.activeDetailId;
+      closeDetailModal();
+      openSetFormModal('edit', id);
+    });
+
+    document.getElementById('detail-delete-btn').addEventListener('click', () => {
+      document.getElementById('detail-delete-btn').classList.add('hidden');
+      document.getElementById('detail-delete-confirm').classList.remove('hidden');
+      document.getElementById('detail-delete-confirm').classList.add('flex');
+    });
+
+    document.getElementById('detail-cancel-delete-btn').addEventListener('click', () => {
+      document.getElementById('detail-delete-btn').classList.remove('hidden');
+      document.getElementById('detail-delete-confirm').classList.add('hidden');
+      document.getElementById('detail-delete-confirm').classList.remove('flex');
+    });
+
+    document.getElementById('detail-confirm-delete-btn').addEventListener('click', () => {
+      const id = uiState.activeDetailId;
+      if (!id) return;
+      personalStore.sets = personalStore.sets.filter(s => String(s.id) !== id);
+      savePersonalStore();
+      closeDetailModal();
+      renderAllTracker();
+      showToast(`${id} 세트를 삭제했습니다.`);
+    });
+
+    // Add / Edit Set Modal Events
+    document.getElementById('close-set-form-modal').addEventListener('click', closeSetFormModal);
+    document.getElementById('cancel-set-form-btn').addEventListener('click', closeSetFormModal);
+    document.getElementById('set-form-modal').addEventListener('click', e => {
+      if (e.target.id === 'set-form-modal') closeSetFormModal();
+    });
+
+    document.getElementById('set-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const mode = document.getElementById('sf-mode').value;
+      const origId = document.getElementById('sf-original-id').value;
+      const id = document.getElementById('sf-id').value.trim();
+      const theme = document.getElementById('sf-theme').value.trim();
+      const name = document.getElementById('sf-name').value.trim();
+      const retailPrice = Number(document.getElementById('sf-retail').value);
+      const currentPrice = Number(document.getElementById('sf-current').value);
+      const targetRaw = document.getElementById('sf-target').value;
+      const targetPrice = targetRaw ? Number(targetRaw) : null;
+      const status = document.getElementById('sf-status').value;
+      const eolDate = document.getElementById('sf-eol').value.trim();
+      const errEl = document.getElementById('sf-error');
+
+      const isDuplicate = personalStore.sets.some(s => String(s.id) === id && (mode === 'add' || String(s.id) !== origId));
+      if (isDuplicate) {
+        errEl.textContent = '이미 등록된 세트 번호입니다.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (mode === 'edit') {
+        const set = personalStore.sets.find(s => String(s.id) === origId);
+        if (set) {
+          set.id = id;
+          set.theme = theme;
+          set.name = name;
+          set.retailPrice = retailPrice;
+          if (currentPrice && currentPrice >= 1000) set.currentPrice = currentPrice;
+          set.targetPrice = targetPrice;
+          set.status = status;
+          set.eolDate = eolDate;
+        }
+        showToast(`${id} 세트 정보를 수정했습니다.`);
+      } else {
+        personalStore.sets.unshift({
+          id,
+          name,
+          theme,
+          retailPrice,
+          currentPrice,
+          status,
+          eolDate,
+          targetPrice,
+          bookmarked: false,
+          history: [{ date: getTodayISO(), price: currentPrice, memo: '초기 등록' }]
+        });
+        showToast(`${id} 세트를 추가했습니다.`);
+      }
+
+      savePersonalStore();
+      closeSetFormModal();
+      renderAllTracker();
+    });
+
+    // Settings Modal Tabs & Form Events
+    document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
+    document.getElementById('settings-modal').addEventListener('click', e => {
+      if (e.target.id === 'settings-modal') closeSettingsModal();
+    });
+    document.getElementById('tab-gas-btn').addEventListener('click', () => switchSettingsTab('gas'));
+    document.getElementById('tab-sim-btn').addEventListener('click', () => switchSettingsTab('sim'));
+    document.getElementById('tab-backup-btn').addEventListener('click', () => switchSettingsTab('backup'));
+
+    // Token Show/Hide Toggle
+    document.getElementById('toggle-token-vis-btn').addEventListener('click', () => {
+      const input = document.getElementById('gas-token-input');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+
+    // Auto-fetch Toggle Immediate Save
+    document.getElementById('gas-autofetch-toggle').addEventListener('change', e => {
+      personalStore.config.autoFetchOnLoad = e.target.checked;
+      savePersonalStore();
+      showToast(e.target.checked ? '앱 시작 시 기본 피드 1회 자동 조회를 켰습니다.' : '앱 시작 자동 조회를 껐습니다 (시작 시 0건 소모).');
+    });
+
+    // GAS Connection & Quota Test
+    document.getElementById('gas-config-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const url = document.getElementById('gas-url-input').value.trim();
+      const token = document.getElementById('gas-token-input').value.trim();
+      const autoFetch = document.getElementById('gas-autofetch-toggle').checked;
+      const resultBox = document.getElementById('gas-test-result');
+      const badge = document.getElementById('gas-test-badge');
+
+      personalStore.config.gasProxyUrl = url;
+      personalStore.config.accessToken = token;
+      personalStore.config.autoFetchOnLoad = autoFetch;
+      savePersonalStore();
+
+      // Clear RAM cache when endpoint/token changes
+      sessionRamCache.clear();
+
+      if (!url) {
+        badge.textContent = '데모 모드';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline';
+        resultBox.className = 'p-3 rounded-xl border border-hairline bg-subtle text-xs text-ink-muted';
+        resultBox.textContent = 'URL이 비어 있어 데모 모드로 동작합니다.';
+        resultBox.classList.remove('hidden');
+        updateQuotaUI();
+        return;
+      }
+
+      badge.textContent = '테스트 중...';
+      badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#FBF8F3] text-[#7A5422] border border-[#ECE2D0]';
+      resultBox.className = 'p-3 rounded-xl border border-hairline bg-subtle text-xs text-ink-muted';
+      resultBox.textContent = 'GAS 프록시 연결 및 쿼터 상태를 확인하는 중입니다...';
+      resultBox.classList.remove('hidden');
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const testUrl = `${url}${sep}query=${encodeURIComponent(activeBlogQuery)}&display=15&sort=date&token=${encodeURIComponent(token)}`;
+        const res = await fetch(testUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data?.quota) {
+          if (typeof data.quota.usedToday === 'number') quotaState.usedToday = data.quota.usedToday;
+          if (typeof data.quota.dailySafeLimit === 'number') quotaState.dailySafeLimit = data.quota.dailySafeLimit;
+          if (typeof data.quota.naverFreeDailyLimit === 'number') quotaState.naverFreeDailyLimit = data.quota.naverFreeDailyLimit;
+          if (typeof data.quota.gasFreeDailyLimit === 'number') quotaState.gasFreeDailyLimit = data.quota.gasFreeDailyLimit;
+        }
+
+        if (data?.error) {
+          badge.textContent = data.code || '오류';
+          badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-red-50 text-premium border border-red-200';
+          resultBox.className = 'p-3 rounded-xl border border-red-200 bg-red-50/50 text-xs text-premium';
+          resultBox.textContent = `${data.code ? `[${data.code}] ` : ''}${data.message || '요청이 거부되었습니다.'}`;
+          updateQuotaUI();
+          return;
+        }
+
+        const rawItems = Array.isArray(data?.items) ? data.items : [];
+        const normalized = rawItems.map(item => ({
+          title: cleanNaverText(item.title),
+          description: cleanNaverText(item.description),
+          bloggername: cleanNaverText(item.bloggername || '네이버 블로그'),
+          postdate: formatNaverDate(item.postdate),
+          link: sanitizeExternalUrl(item.link)
+        }));
+
+        // Populate live feed & 5-min RAM cache directly from test call (no extra call wasted)
+        liveBlogItems = normalized;
+        setRamCacheEntry(activeBlogQuery, normalized);
+        lastBlogFetchedTime = new Date();
+        lastServedFromCache = false;
+        blogErrorState = null;
+        hasAttemptedBlogFetch = true;
+
+        badge.textContent = '연결 정상';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F3F8F5] text-targetHit border border-[#D8E8DF]';
+        resultBox.className = 'p-3 rounded-xl border border-[#D8E8DF] bg-[#F3F8F5] text-xs text-targetHit';
+        resultBox.textContent = `연결 정상 (${normalized.length}건 수신) · 오늘 사용량: ${quotaState.usedToday} / ${quotaState.dailySafeLimit}건`;
+
+        startRefreshCooldown();
+        updateQuotaUI();
+        renderBlogPanel();
+        showToast('GAS 실시간 연동 및 쿼터 확인을 완료했습니다.');
+      } catch (err) {
+        badge.textContent = '연결 실패';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-red-50 text-premium border border-red-200';
+        resultBox.className = 'p-3 rounded-xl border border-red-200 bg-red-50/50 text-xs text-premium';
+        resultBox.textContent = `연결 실패: ${err.message}. 웹 앱 배포 권한(모든 사용자)과 URL을 확인해 주세요.`;
+        updateQuotaUI();
+      }
+    });
+
+    document.getElementById('gas-clear-btn').addEventListener('click', () => {
+      personalStore.config.gasProxyUrl = '';
+      personalStore.config.accessToken = '';
+      document.getElementById('gas-url-input').value = '';
+      document.getElementById('gas-token-input').value = '';
+      savePersonalStore();
+      sessionRamCache.clear();
+      quotaState.usedToday = 0;
+      quotaState.dailySafeLimit = 500;
+      blogErrorState = null;
+      updateQuotaUI();
+      document.getElementById('gas-test-badge').textContent = '데모 모드';
+      document.getElementById('gas-test-badge').className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle text-ink-muted border border-hairline';
+      document.getElementById('gas-test-result').classList.add('hidden');
+      showToast('데모 모드로 전환했습니다.');
+    });
+
+    // Simulator Synchronized Sliders & Number Inputs
+    [
+      ['sim-sets-range', 'sim-sets-num'],
+      ['sim-visits-range', 'sim-visits-num'],
+      ['sim-extra-range', 'sim-extra-num']
+    ].forEach(([rangeId, numId]) => {
+      const rangeEl = document.getElementById(rangeId);
+      const numEl = document.getElementById(numId);
+      rangeEl.addEventListener('input', () => {
+        numEl.value = rangeEl.value;
+        updateSimulator();
+      });
+      numEl.addEventListener('input', () => {
+        rangeEl.value = numEl.value;
+        updateSimulator();
+      });
+    });
+
+    // Backup Export (STRICTLY excludes blog results & access token)
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const exportPayload = {
+        app: 'BRIC_KOR_BRICK_PERSONAL_V3',
+        exportedAt: new Date().toISOString(),
+        config: {
+          gasProxyUrl: personalStore.config.gasProxyUrl || '',
+          autoFetchOnLoad: Boolean(personalStore.config.autoFetchOnLoad)
+        },
+        sets: personalStore.sets
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bric_kor_brick_backup_${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('개인 시세 기록 JSON을 내보냈습니다.');
+    });
+
+    // Backup Import (STRICTLY imports sets & safe config only)
+    const importInput = document.getElementById('import-json-input');
+    document.getElementById('import-json-btn').addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.sets)) {
+            throw new Error('Invalid format');
+          }
+          personalStore.sets = parsed.sets;
+          if (typeof parsed.config?.gasProxyUrl === 'string') {
+            personalStore.config.gasProxyUrl = parsed.config.gasProxyUrl.trim();
+          }
+          if (typeof parsed.config?.autoFetchOnLoad === 'boolean') {
+            personalStore.config.autoFetchOnLoad = parsed.config.autoFetchOnLoad;
+          }
+          savePersonalStore();
+          renderAllTracker();
+          updateQuotaUI();
+          closeSettingsModal();
+          showToast('개인 시세 백업 데이터를 복원했습니다.');
+        } catch (err) {
+          showToast('올바른 백업 JSON 파일이 아닙니다.');
+        }
+        importInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // Inline Reset to Sample Data
+    document.getElementById('reset-sample-btn').addEventListener('click', () => {
+      document.getElementById('reset-sample-btn').classList.add('hidden');
+      document.getElementById('reset-sample-confirm').classList.remove('hidden');
+      document.getElementById('reset-sample-confirm').classList.add('flex');
+    });
+    document.getElementById('cancel-reset-sample-btn').addEventListener('click', () => {
+      document.getElementById('reset-sample-btn').classList.remove('hidden');
+      document.getElementById('reset-sample-confirm').classList.add('hidden');
+      document.getElementById('reset-sample-confirm').classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-sample-btn').addEventListener('click', () => {
+      personalStore.sets = structuredClone(SAMPLE_SETS);
+      savePersonalStore();
+      renderAllTracker();
+      closeSettingsModal();
+      showToast('초기 샘플 6개 세트로 복원했습니다.');
+    });
+
+    // Global ESC key closes active modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeSetFormModal();
+        closeSettingsModal();
+      }
+    });
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllTracker();
+      updateQuotaUI();
+      updateRefreshButtonUI();
+      updateSimulator();
+
+      if (personalStore.config.autoFetchOnLoad) {
+        fetchLiveBlogNews(activeBlogQuery, { forceRefresh: false });
+      } else {
+        renderBlogPanel();
+      }
+    });
+  </script>
+</body>
+</html>
